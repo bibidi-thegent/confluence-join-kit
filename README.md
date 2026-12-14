@@ -72,10 +72,12 @@ download the newest zip and replace the jars.
 
 | Key | What |
 | --- | --- |
-| R | Combat mode on and off (held on in the hub, the Breaches and an incursion's ring) |
-| 1 2 3 4 5 | In combat mode: your class's five abilities on the bar (vanilla's hotbar keys out of it) |
-| 6 7 | In combat mode: your two consumables |
-| (inventory) | The Class slot beside your player model: click it for the Class screen (every ability explained, your bar and loadouts), or drop a class Sigil on it to change class |
+| (weapon in hand) | Your class: a rod Mage, sword Rogue (with a shield Guardian), bow Ranger, axe Warrior, shovel Summoner, spear Tamer, empty hand Brawler, trident Djin, mace Paladin, hoe Druid |
+| R | Battle mode on and off (held on in the hub, the Breaches and an incursion's ring) |
+| 1 2 3 4 5 | In battle mode with a class weapon: its five abilities on the bar (vanilla's hotbar keys otherwise) |
+| 6 7 8 | In battle mode with a class weapon: eat, drink or throw that hotbar slot's item, the weapon staying in hand |
+| Left / right click | In battle mode with a class weapon: hold left-click and the weapon attacks on its own rhythm (a bolt, a slash, a shot...); right-click is its heavy strike, on a cooldown shown in the sixth cell right of the bar (the Guardian blocks on right-click; holding the sneak key + left-click is its heavy). Right-click still opens doors and chests, talks to NPCs and mounts, and fires a firework while gliding; left-click at a cow, a sheep or another farm animal is still a plain swing |
+| J | The Class screen: every ability explained, your bar, stats, upgrades and loadouts; Classes browses any class |
 | K | Professions book: each profession's Knack, ranks and Prime with their numbers |
 | B | Build editor (with build tools) |
 | M | Map (party members are marked; a skull marks where your last survival death dropped your bag; right-click it to remove it, which asks first, or to set a waypoint on its spot). Right-click a spot to set a waypoint there (the server asks for its name); right-click its pennant (or its name) to guide to it, rename it, share it with your party or remove it. The guided one, else your death skull, gets an arrow with its distance right of the hotbar and a column of light at the spot |
@@ -113,8 +115,8 @@ come up as tools, armour, books and finds the Chronicler buys, from Fishing 5), 
 off it), Ice Fishing, Enchanted Lines and Deep Sense (treasure hotspots shimmer on the water while you hold a rod, from
 Fishing 35; the same Senses key).
 
-Chat commands worth knowing: `/cf class` lists your classes and `/cf class <class>` changes class
-(`/cf class sigils` hands you the Sigils), `/cf loadout` swaps loadouts, `/cf party invite <name>` and `/cf party accept` form a party, `/cf hub` returns
+Chat commands worth knowing: `/cf class` shows the class in hand and every class's weapon and level, and opens the
+Class screen, `/cf loadout` swaps loadouts, `/cf party invite <name>` and `/cf party accept` form a party, `/cf hub` returns
 to the hub, and `/cf` alone lists every command by group (`/cf help town` shows one group).
 The **Wilds Pass** opens the hub's End gate and teleports into the End: kill the Ender Dragon (everyone at the kill
 gets a Dragon Egg, party members in the End too) and trade the egg to the Town Warden; `/cf wilds` shows your pass.
