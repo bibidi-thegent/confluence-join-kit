@@ -1,356 +1,185 @@
-_Last updated 2026-12-02: Build editor: press N for handles, a paste gizmo, tools, a block picker, brush sliders and history._
+_Last updated 2026-12-14: The combat overhaul and the jobs revamp: eleven classes replace the Disciplines; jobs to level 100; join at confluence.toolsbybibidi.com_
 
-<!-- Generated from the data (data/*.json, gear.json, readers.json, progression.json) on 2026-10-18; refreshed on 2026-10-19 for the Talents release (every Q line is the Discipline's path A button and what lights it, the Mastery lines) and feedback round 2, and again on 2026-10-19 for the healing release (the fights post: pressure, boss auras, damage over time, threat and taunts, heal numbers, the overflow barrier, the meter; the Conduit, Cantor and Weaver passes on their Standard presets; the Dirge and Blight on the shared Song, Seeds and motes; the guardians' taunts and threat), and again on 2026-10-19 for the Rampart pass (the Rampart READY with Heat, its shell, the walls and Sunder Beam; the Bombard READY on the same Warcaster engine, Standoff to come; six provisional Talents; 10/16 READY; data hash cc6bab08), and again on 2026-10-19 for the Bombard pass (the Bombard fully playable: Standoff, its Options and its Trial, the Bombard's Range; data hash unchanged), and again on 2026-10-19 for the Warcaster and Raid Round 3 release (the fights post's Hostess's music and Wall Slam taunt; the Rampart's Backlash line per TALENTS.md section 4 and Wall Slam real on the Wallwright path; the Bombard's Redline Round dark through an Overheat with Hot and Standoff on its press, and Shockline on the Siegebreaker path; the Manor line in the closing post: the Hostess in the ballroom, waves, the Soiree's weekly loot lockouts and /cf raid lockouts, Shards per boss room, the Raid Gate, the rejoin within 5 minutes; six provisional Talents; 10/16 READY; data hash cc6bab08), and again on 2026-10-20 for the professions release (a Professions section after the closing post: the rules post (cap 50 and the curve, XP in every survival world, the Knack, ranks, Sense and Prime, placed blocks and generators paying nothing, over-fishing, the party XP share and /cf party share, the Spell Book's Professions tab, the survival HUD block, milestones, the Senses key) and one post per profession (Mining, Excavating, Lumberjack, Farming, Fishing: the tool, the XP table, the Knack, each rank with its levels, the Sense, the Prime's bands and top rank, the finds at about 0.8 x their Finds-counter base price); the professions are content (the plugin's confluence-content professions.json, finds.json and market.json), not hashed data: 10/16 READY; data hash cc6bab08 unchanged), and again on 2026-10-20 for the TNT ban (Breaker Charges only where TNT may go off), and again on 2026-10-20 for the Quarry (its own post after the rules post: the gate, the tickets and their four sources, zero damage, hunger held full, TNT, the weekly reset; the rules post's Where, Mining's Breaker Charges and Excavating's Unearthing and Finds name it), and again on 2026-10-21 for the hub gates (a Hub gates post after the Quarry's: the Nether Gate for a Ghast Tear at the Town Warden and its landing room, the End Gate for Wilds Pass holders and their party, /cf gates), and again on 2026-10-21 for feedback round 4 (the Around-the-world post split from the default-kit paragraph to make room: /home from the hub and the Quarry, the towns' trample and crops settings; Crop Sense leaves cocoa unframed), and again on 2026-10-21 for the Quarry hub (a Quarry hub post after the Quarry's: the sky platform and its fourteen biome portals, the pads, a dark portal; the Quarry post's reset line: the same map after every reset), and again on 2026-10-21 for the Echoes (an Echoes post after the hub gates': the daily Echo at the hub's Calendar, streaks and their bonus days and titles, the Chronicler's prizes, the Sunday raffle, /cf echoes), and again on 2026-10-21 for the Deeds (a Deeds post after the Echoes': the Confluence tab of the Advancements screen and its toasts, the 24 and the secret three, Deed Points and the board, the three titles now earned only, what counts from before, /cf deeds), and again on 2026-10-21 for the Ore Sense ping (the Mining post's Ore Sense line: the Prospector's Fork, its recipe, the off-hand metals, the strike blocks, the three waves, the cooldown and duration by level; the rules post's Sense line), and again on 2026-10-21 for the pack overflow and the hub holograms (a Packs post after the Deeds': a pack's overflow switch, its window button and command, the order a full bag's pickups fill in, what never flows; a Hub signs line in the hub gates' post: the floating names over the hub's places), and again on 2026-10-21 for the setup post (a Where-to-find-this-guide line in the first post: the kit repo's copy, whose top line, written by tools/make-join-kit.mjs --sync-guide, says when it last changed; the Talent, Talent picker and Mastery lines moved into a Talents and Mastery post after it to keep the first post under 1,900 characters), and again on 2026-10-21 for round 2 of the professions (the rules post lists the ten and the newer five's sneaking Primes and HUD rules; one post each for Smithing, Alchemy, Hunting, Acrobatics and Unarmed after Fishing's: where the HUD names it, the XP, the Knack, each rank, the Prime; the Deeds post's 25 with Trophy Hunter; after review the Quarry post's Acrobatics exception and the Smithing, Hunting, Acrobatics and Unarmed lines), and again on 2026-10-22 for feedback round 5 (the Quarry Gate by the Raid Gate and the Rehearsal's 10%, the platform's underside, the Nether landing on ground with its door, the End Gate on the Quarry Gate's old spot, the Hub signs line with the gates' names under their arches, the signs gone, the islands' names over their bridges and the records catalog and its book, the Chronicler by the Calendar and the Curator's Wardrobe), and again on 2026-10-22 for feedback round 5B (the hub's gates, islands, Calendar and Records on the map, Burrow and Hollow Sense removed, the Senses key's new name), and again on 2026-10-24 for the chest titles (a Chest titles line in the Packs post: a Name Tag names a chest or barrel, its window and switch, the label on the front, the cost, the lock owner), and again on 2026-10-24 for feedback round 6A (the Locks line moved out of the Around-the-world post into a Locks post of its own after it: locking and sharing, /cf lock persist and the persist option for sharing, locked wooden and copper doors that shut themselves, double doors; the Towns line's /cf plot evict), and again on 2026-10-25 for round 6C, the market (a Market post after the Locks post: the five vendors on the market island and what each sells, the clicks, the items that moved off the Hub Market, the /cf market words, no crafting for profit; docs/MARKET.md), and again on 2026-10-25 for round 6D, the dump chests (a Dump chests line in the Packs post: the title window's dump switch, the item frames, the sneaking empty-hand push, the reach on town land, a plot and the wilds; docs/SORTING.md), and again on 2026-10-25 for /home from the Nether and the End (the Around-the-world post's Homes line: the same 3 s hold there, still no /home set there), and again on 2026-10-25 for Season 1, round S1a (a Chronicle post after the Echoes': the page each Echo turns, the book at the Chronicler, the lectern's crouch-click copy, the Reader Deed and the Attentive, the renamed chapters and chapter 7, The Torn Ground; the Deeds post's 26 with Reader; the Quarry post's reset line: the Torn Ground re-forms; the Hub signs line: the hints in the season's voice and the lectern's crouch-click; docs/SEASON-1-THE-SEAM.md), and again on 2026-10-25 for Season 1, round S1b (an Incursions post after the Chronicle's: the rift, its announcement and map mark, the boss and its scaling, the combat ring, the rewards and Breachwatch, the fade; the Chronicle post's pages given early and the chapters' marks; the Quarry hub post's lintel sign and chapter 7's sparks (and, after the review, the tip's blink); the Deeds post's 27 with Breachwatch; the first post's map line: an incursion in the wilds; docs/SEASON-1-THE-SEAM.md section 10), and again on 2026-10-26 for the waypoints (a Waypoints post after the market's: a right-click on the map and the server's name prompt, the pennant and its menu, the guide's HUD arrow, beam and edge arrow, the death marker when nothing is guided, sharing with the party, the Quarry's cleared when it re-forms; the first post's map line: right-click for a waypoint; docs/WAYPOINTS.md), and again on 2026-10-26 for Season 1, round S1c-1 (a Scenarios post after the Incursions': the weekly Curator's Cellar, its rift and arch in the wilds, the chat line, the Calendar's line and the map mark, the leader's step for the party within 48 m, the four rooms in a sentence, the once-a-week full pay, the relic and page 58, the labels; the Chronicle post's pages given early: the Cellar's page 58; the Incursions post has no room for a line; docs/SEASON-1-THE-SEAM.md section 11), and again on 2026-10-26 for Season 1, round S1c-2 (the Chronicle post's chapter 8 line in place of 'Chapter 8 comes later in the season.': The Other Sky at level 25, the Astronomer's Observatory from the Raid Gate for a party of 2 to 4 through chapters 1 to 7, 40,000 XP and Seam-Seer; its pages given early: the Observatory's page 60; the Deeds post's 28 with The Other Sky; docs/SEASON-1-THE-SEAM.md section 11), and again on 2026-10-26 for the Curator's labels (the Scenarios post's Labels line: 'Bring the label to the Chronicler: an Echo each.'; the Echoes post, at 1,882 characters, has no room for a line; docs/SEASON-1-THE-SEAM.md section 12), and again on 2026-10-26 for the target outlines (the first post's Targeting line: the target's yellow outline and the ally pick's green one; docs/TARGET-OUTLINES.md), and again on 2026-10-26 for the command help (the first post's Keys line: `/cf help`'s lines fill the chat box on a click and say more on a hover; docs/COMMAND-HELP.md), and again on 2026-10-27 for the stair and slab seats (the Locks post becomes 'Locks and benches' with a Benches line: crouch and right-click a stair or a slab the right way up, both hands empty or the Breach weapon in combat mode, let go of crouch to sit, crouch or jump to stand, not in a fight; the Unarmed post's Berserk line: a free stair or slab in reach seats you instead, outside a fight; docs/SEATS.md), and again on 2026-10-27 for the teleport requests (a Teleports post after the Around-the-world post, which at 1,865 characters has no room for a line: /tpa and /tpahere with the [Accept] and [Deny] buttons or /tpaccept and /tpdeny, at once on Accept, the 60 s lapse and the 60 s after a Deny, one request out at a time, the worlds (the End with a Pass, the Quarry with your own time, never a Breach, not in a fight), /tptoggle kept across logins, /cf help teleport; docs/TELEPORT-REQUESTS.md), and again on 2026-10-27 for the Mob Nets (a Mob Nets post after the Packs post, since the Around-the-world post at 1,865 characters has no room for a line: the empty net's catch and what travels with the mob, the release on a block (a chest or a door only while sneaking) or from a dispenser, the 1 in 4 break after the mob is out, the survival worlds, their Nether and End where you may build and never the gates' landings, not in a fight, what slips the net, Confluence Caches as the source and /cf net, no /cf trade; docs/MOB-NETS.md), and again on 2026-10-27 for the Confluence Caches (a Confluence Caches post after the Scenarios post, since the Around-the-world post at 1,865 characters has no room for a line: every 45 to 90 minutes of play in the overworld wilds, 40 to 120 m away, the told players within 160 m and their direction, the map pennant and its guide, one shared take-only window, a Mob Net always, the purse, the goods, 20 minutes or 30 seconds once emptied, the ground put back and the bowl lifted, a restart fading them, where they never land; the Mob Nets post's "Confluence Caches drop them" now true; docs/CACHES.md), and again on 2026-10-27 for the death marker's Remove (the Waypoints post's Your death line: right-click the skull on the map and answer Remove, the items staying where they fell, or Waypoint here to mark the spot; the post at 1,864 characters; docs/DEATH-MARKER.md), and again on 2026-10-27 for the mounts (a Riding post after the Around-the-world post, which at 1,865 characters has no room for a line: the Stable Master on the hub's training island by the yard and his lessons in Yen, one per animal and for good (cow and sheep ¥500, wolf ¥1,000, phantom ¥5,000), the first lesson's saddle, the vanilla mounts needing none; the saddle click on a grown cow or sheep or your own tamed, grown wolf, the off hand beside an empty hand or a Breach weapon for combat mode, the saddle kept, the lead, rider, hub and town rules; steering with the sprint key, the jump, the one-block step and the beat-late answer; getting off by crouch, C or /cf mount off, and with the head under water; /cf mount phantom, its flight, crouch to sink, the fresh press after landing to get off, /cf mount off anywhere with the float down, nobody else aboard, the 30 s rest; the main world and the frontier only, the walls (a ring, the hub's grounds, the ceiling, the flying area's edge at 4,000 m); fights (no mounting, put down, Evade and a cast off a walking mount, "Land first." on the phantom, a knockback off any mount, boat or horse); /cf mount list; the post at 1,883 characters; docs/MOUNTS.md), and again on 2026-10-28 for the town outpost (a Towns post after the Around-the-world post, before Riding: the Towns line moved out of Around the world, now at 1,366 characters, beside the four town settings in player words, the mob ban among them for the first time, and the outpost: one 3 x 3 away from the town for ¥22,500 bought by the mayor or an assistant in its centre chunk, never touching the town or within 8 chunks of another, beside the 64 chunks and no growing from it, its plots, its own four settings after a copy of the town's, info, release with nothing refunded, no spawn; the post at 1,468 characters; docs/FEEDBACK-2026-10-28.md items 3 and 4), and again on 2026-10-28 for the travelling trader (the Mob Nets post's Getting nets line names it, that post now at 1,234 characters, and a post of its own after Mob Nets: a visit about every hour of play near a player and their town, 40 minutes in plain sight with no invisibility, the arrival line, trading in any town for Yen with nothing bought, the net, saddles, leads, name tags and three changing wares in bundles at the content's prices, the shared stock, the 6 m reach and the bag, the Stable Master's lesson still needed to ride, netting it with its stock, /cf trader; the post at 1,215 characters; docs/TRAVELLING-TRADER.md), and again on 2026-10-28 for the mouse wheel on a chest (the Around-the-world post's Sorting line, the Packs post at 1,878 characters having no room: in a chest, barrel, shulker box or pack the wheel over a stack moves one item at a time, up into the container and down into the bag, and down over your own stack pulls a matching one out; the post at 1,565 characters; protocol 27, docs/FEEDBACK-2026-10-28.md item 5), and again on 2026-10-28 for the town mob ban (the Towns post's Settings line: with hostile mobs off, endermen and spiders are removed too and no enderman teleports in, a mob that attacks you there is removed on sight and only your own hit spares it for 8 s; the Towns post at 1,623 characters; the round's posts all under 1,900: Around the world 1,565, Towns 1,623, Mob Nets 1,234, The travelling trader 1,215; docs/FEEDBACK-2026-10-28.md item 2). And again on 2026-10-28 for the market hall's split and the Chronicler's finds (the market post: six vendors at their booths in the market hall, the Smith with blocks, materials and tools and the dailies, the Grocer with food, farming goods and mob drops, the Auctioneer named with a pointer to its own post, the finds bought by the Chronicler; the professions' Finds lines: the Chronicler buys them at fixed prices, the Mining line's Smith; the posts: The market 1,854, Mining 1,876, Excavating 1,640, Farming 1,632, Fishing 1,631 characters; docs/FEEDBACK-2026-10-28-B.md items 2 and 4). And again on 2026-10-28 for the Auctioneer and the stable stall (a post of its own, The Auctioneer, after The market: the villager at the market hall's back counter, /cf auction from anywhere in the hub, what sells (made things, not plain goods: anything enchanted, potions and tipped arrows, shulker boxes, fireworks, banners with patterns, written books and maps, anything renamed, trimmed or dyed; never Breach gear, Mob Nets, finds or anything else of Confluence's), posting with the enchanted diamond pickaxe as the example, the price for the whole stack typed as 5000, 5,000 or 5k, 7 days and 10 at once, no fees and the Yen paid whole even offline, the eleven categories, the tooltip's lines, the sorts, Buy, the mailbox and Collect, My listings, /cf auction list and post; the post at 1,511 characters; the Riding post's Stable Master line: the Town Portals island, beside the path, that post at 1,891 characters; the round's posts all under 1,900: The market 1,854, The Auctioneer 1,511, Riding 1,891, Mining 1,876, Excavating 1,640, Farming 1,632, Fishing 1,631; 51 posts, 20, 20 and 11 on the wiki; the travelling trader post has stood at 1,452 characters since round 7's review, not the 1,215 above; docs/FEEDBACK-2026-10-28-B.md items 1 and 3). And again on 2026-10-28 in the round's review (the Quarry post's Tickets line: no vendor buys them, and the Auctioneer will not list them, the post at 1,892 characters; the Confluence Caches post's First come line: a find for the Chronicler, not a market find, the post at 1,721 characters; docs/FEEDBACK-2026-10-28-B.md "Fixed in review (2026-10-28)"). And again on 2026-11-10 for the warps (a Warps line in the Teleports post: /warp set <name> for five named places of your own in the survival worlds, their Nether or their End, names up to 24 characters with spaces and one of a kind across the server, /warp <name> with /home's hold, at once from the hub or the Quarry, never from a Breach, the End with the Wilds Pass, /warp list or a bare /warp with the [Go] buttons, /warp menu, invite and request with [Accept] and [Deny] within 60 s, shared warps never counting toward the five, leave, remove and delete, the map's pennants with Guide here only and the order a very full map drops them in; the Around-the-world post's Homes line points to it; the posts: Teleports 1,896, Around the world 1,606 characters; still 51 posts, so no wiki pin moves; docs/WARPS.md). And again on 2026-11-15 in the warps' review (the Warps line's last sentence now reads as the fill order: a very full map keeps, in order, your waypoints, your warps, shared warps, the party's, the Seam's, dropping the last; Teleports 1,895 characters; docs/WARPS.md "Fixed in review (2026-11-15)"). And again on 2026-11-15 for feedback round 10, in one release with the warps (a new post, The post office, after The Auctioneer: death chests at the nearest safe spot with their timer, yours alone for 45 minutes and anyone's for the last 15, mailed at 60, the Postmaster's Collect and Collect early for ¥500 + ¥100 a stack capped at ¥5,000, Send with ¥100 postage, Breach leftovers mailed, the Auctioneer's mail, the login line, the toast, the hub map's count and the HUD envelope, /cf mail; the opening post's Death penalty line points to it and its Keys line says the map sees through glass and zooms out to 1:16; Around the world gains Modes (the mode you logged out in comes back) and Show an item (/hand and [hand]), its Personal loot line names the post office and its closing paragraph is shorter; Towns gains Plot groups and the chunk option; Packs' dump line reaches the owner's plots within 9 chunks; The market's Smith line names ores, buckets and every tier to netherite with raw metals dearer than ingots for Second Smelt, the other vendors' lines are shorter with the new goods, and a Not sold line says curios are found, not bought, beside the Auctioneer and the Chronicler; the Auctioneer's mail goes to the post office; Waypoints' death line keeps the death chest; the posts: Classes and specs 1,868, Around the world 1,877, Towns 1,892, The market 1,888, The Auctioneer 1,544, The post office 1,556, Waypoints 1,855, Packs 1,897 characters; 52 posts, The world 21; docs/FEEDBACK-2026-11-15.md). And again on 2026-11-22 for feedback round 11 (Teleports' Warps line is the waystones: a Waystone from the Quartermaster, its frame, the name box or /warp set <name>, walking in to go stone to stone at once, dormant until mended, the 3-block bubble, a command-set warp keeping /warp <name> until a waystone takes its name; Around the world's Personal loot line gains the wilds' structure containers (your own roll, kept until emptied, a break drops only your copy), its Homes and Sorting lines and closing line shorter; Packs gains Upgrades (Filter, Magnet and Larder, unlocked once at the Quartermaster) and its Chest titles and Dump chests lines move to a new post, Chest titles, after it; the posts: Around the world 1,894, Teleports 1,880, Packs 1,593, Chest titles 881 characters; 53 posts, The world 22; docs/FEEDBACK-2026-11-21.md). And again on 2026-11-23 for the phantom's range (the Riding post's Where line: no flying-area edge, the ceiling kept; Bibidi: "Let's remove the cap"). And again on 2026-11-23 for the loading screen (a Joining line in the Beyond the default kit post: the loading screen, Esc, the first join's hub arrival and welcome page; docs/LOADING-SCREEN.md). And again on 2026-11-23 for the permission ranks (the Quarry hub post's platform line: a Builder's changes there last until the weekly reset; docs/PERMISSION-RANKS.md; then a new post, Settlements, after Towns, whose 1,895 characters had no room: buying a Settler's settlement with /cf town buy or the Warden's Buy, the map's for-sale mark; 312 characters; 54 posts; in the review the same day, /cf town buy <price> with the price shown first and nothing taken after a re-price; 430 characters). And again on 2026-11-24 for Crop Sense (the Farming post's Crop Sense line: frames only with a hoe in hand, cocoa framed again). Refresh it whenever the data, the readiness report or the professions content changes. Each block between the rules is one Discord post: keep it under 1,900 characters (this comment is not posted). -->
+<!-- Generated from the data (data/*.json, gear.json, readers.json, progression.json) on 2026-10-18; refreshed on 2026-10-19 for the Talents release (every Q line is the Discipline's path A button and what lights it, the Mastery lines) and feedback round 2, and again on 2026-10-19 for the healing release (the fights post: pressure, boss auras, damage over time, threat and taunts, heal numbers, the overflow barrier, the meter; the Conduit, Cantor and Weaver passes on their Standard presets; the Dirge and Blight on the shared Song, Seeds and motes; the guardians' taunts and threat), and again on 2026-10-19 for the Rampart pass (the Rampart READY with Heat, its shell, the walls and Sunder Beam; the Bombard READY on the same Warcaster engine, Standoff to come; six provisional Talents; 10/16 READY; data hash cc6bab08), and again on 2026-10-19 for the Bombard pass (the Bombard fully playable: Standoff, its Options and its Trial, the Bombard's Range; data hash unchanged), and again on 2026-10-19 for the Warcaster and Raid Round 3 release (the fights post's Hostess's music and Wall Slam taunt; the Rampart's Backlash line per TALENTS.md section 4 and Wall Slam real on the Wallwright path; the Bombard's Redline Round dark through an Overheat with Hot and Standoff on its press, and Shockline on the Siegebreaker path; the Manor line in the closing post: the Hostess in the ballroom, waves, the Soiree's weekly loot lockouts and /cf raid lockouts, Shards per boss room, the Raid Gate, the rejoin within 5 minutes; six provisional Talents; 10/16 READY; data hash cc6bab08), and again on 2026-10-20 for the professions release (a Professions section after the closing post: the rules post (cap 50 and the curve, XP in every survival world, the Knack, ranks, Sense and Prime, placed blocks and generators paying nothing, over-fishing, the party XP share and /cf party share, the Spell Book's Professions tab, the survival HUD block, milestones, the Senses key) and one post per profession (Mining, Excavating, Lumberjack, Farming, Fishing: the tool, the XP table, the Knack, each rank with its levels, the Sense, the Prime's bands and top rank, the finds at about 0.8 x their Finds-counter base price); the professions are content (the plugin's confluence-content professions.json, finds.json and market.json), not hashed data: 10/16 READY; data hash cc6bab08 unchanged), and again on 2026-10-20 for the TNT ban (Breaker Charges only where TNT may go off), and again on 2026-10-20 for the Quarry (its own post after the rules post: the gate, the tickets and their four sources, zero damage, hunger held full, TNT, the weekly reset; the rules post's Where, Mining's Breaker Charges and Excavating's Unearthing and Finds name it), and again on 2026-10-21 for the hub gates (a Hub gates post after the Quarry's: the Nether Gate for a Ghast Tear at the Town Warden and its landing room, the End Gate for Wilds Pass holders and their party, /cf gates), and again on 2026-10-21 for feedback round 4 (the Around-the-world post split from the default-kit paragraph to make room: /home from the hub and the Quarry, the towns' trample and crops settings; Crop Sense leaves cocoa unframed), and again on 2026-10-21 for the Quarry hub (a Quarry hub post after the Quarry's: the sky platform and its fourteen biome portals, the pads, a dark portal; the Quarry post's reset line: the same map after every reset), and again on 2026-10-21 for the Echoes (an Echoes post after the hub gates': the daily Echo at the hub's Calendar, streaks and their bonus days and titles, the Chronicler's prizes, the Sunday raffle, /cf echoes), and again on 2026-10-21 for the Deeds (a Deeds post after the Echoes': the Confluence tab of the Advancements screen and its toasts, the 24 and the secret three, Deed Points and the board, the three titles now earned only, what counts from before, /cf deeds), and again on 2026-10-21 for the Ore Sense ping (the Mining post's Ore Sense line: the Prospector's Fork, its recipe, the off-hand metals, the strike blocks, the three waves, the cooldown and duration by level; the rules post's Sense line), and again on 2026-10-21 for the pack overflow and the hub holograms (a Packs post after the Deeds': a pack's overflow switch, its window button and command, the order a full bag's pickups fill in, what never flows; a Hub signs line in the hub gates' post: the floating names over the hub's places), and again on 2026-10-21 for the setup post (a Where-to-find-this-guide line in the first post: the kit repo's copy, whose top line, written by tools/make-join-kit.mjs --sync-guide, says when it last changed; the Talent, Talent picker and Mastery lines moved into a Talents and Mastery post after it to keep the first post under 1,900 characters), and again on 2026-10-21 for round 2 of the professions (the rules post lists the ten and the newer five's sneaking Primes and HUD rules; one post each for Smithing, Alchemy, Hunting, Acrobatics and Unarmed after Fishing's: where the HUD names it, the XP, the Knack, each rank, the Prime; the Deeds post's 25 with Trophy Hunter; after review the Quarry post's Acrobatics exception and the Smithing, Hunting, Acrobatics and Unarmed lines), and again on 2026-10-22 for feedback round 5 (the Quarry Gate by the Raid Gate and the Rehearsal's 10%, the platform's underside, the Nether landing on ground with its door, the End Gate on the Quarry Gate's old spot, the Hub signs line with the gates' names under their arches, the signs gone, the islands' names over their bridges and the records catalog and its book, the Chronicler by the Calendar and the Curator's Wardrobe), and again on 2026-10-22 for feedback round 5B (the hub's gates, islands, Calendar and Records on the map, Burrow and Hollow Sense removed, the Senses key's new name), and again on 2026-10-24 for the chest titles (a Chest titles line in the Packs post: a Name Tag names a chest or barrel, its window and switch, the label on the front, the cost, the lock owner), and again on 2026-10-24 for feedback round 6A (the Locks line moved out of the Around-the-world post into a Locks post of its own after it: locking and sharing, /cf lock persist and the persist option for sharing, locked wooden and copper doors that shut themselves, double doors; the Towns line's /cf plot evict), and again on 2026-10-25 for round 6C, the market (a Market post after the Locks post: the five vendors on the market island and what each sells, the clicks, the items that moved off the Hub Market, the /cf market words, no crafting for profit; docs/MARKET.md), and again on 2026-10-25 for round 6D, the dump chests (a Dump chests line in the Packs post: the title window's dump switch, the item frames, the sneaking empty-hand push, the reach on town land, a plot and the wilds; docs/SORTING.md), and again on 2026-10-25 for /home from the Nether and the End (the Around-the-world post's Homes line: the same 3 s hold there, still no /home set there), and again on 2026-10-25 for Season 1, round S1a (a Chronicle post after the Echoes': the page each Echo turns, the book at the Chronicler, the lectern's crouch-click copy, the Reader Deed and the Attentive, the renamed chapters and chapter 7, The Torn Ground; the Deeds post's 26 with Reader; the Quarry post's reset line: the Torn Ground re-forms; the Hub signs line: the hints in the season's voice and the lectern's crouch-click; docs/SEASON-1-THE-SEAM.md), and again on 2026-10-25 for Season 1, round S1b (an Incursions post after the Chronicle's: the rift, its announcement and map mark, the boss and its scaling, the combat ring, the rewards and Breachwatch, the fade; the Chronicle post's pages given early and the chapters' marks; the Quarry hub post's lintel sign and chapter 7's sparks (and, after the review, the tip's blink); the Deeds post's 27 with Breachwatch; the first post's map line: an incursion in the wilds; docs/SEASON-1-THE-SEAM.md section 10), and again on 2026-10-26 for the waypoints (a Waypoints post after the market's: a right-click on the map and the server's name prompt, the pennant and its menu, the guide's HUD arrow, beam and edge arrow, the death marker when nothing is guided, sharing with the party, the Quarry's cleared when it re-forms; the first post's map line: right-click for a waypoint; docs/WAYPOINTS.md), and again on 2026-10-26 for Season 1, round S1c-1 (a Scenarios post after the Incursions': the weekly Curator's Cellar, its rift and arch in the wilds, the chat line, the Calendar's line and the map mark, the leader's step for the party within 48 m, the four rooms in a sentence, the once-a-week full pay, the relic and page 58, the labels; the Chronicle post's pages given early: the Cellar's page 58; the Incursions post has no room for a line; docs/SEASON-1-THE-SEAM.md section 11), and again on 2026-10-26 for Season 1, round S1c-2 (the Chronicle post's chapter 8 line in place of 'Chapter 8 comes later in the season.': The Other Sky at level 25, the Astronomer's Observatory from the Raid Gate for a party of 2 to 4 through chapters 1 to 7, 40,000 XP and Seam-Seer; its pages given early: the Observatory's page 60; the Deeds post's 28 with The Other Sky; docs/SEASON-1-THE-SEAM.md section 11), and again on 2026-10-26 for the Curator's labels (the Scenarios post's Labels line: 'Bring the label to the Chronicler: an Echo each.'; the Echoes post, at 1,882 characters, has no room for a line; docs/SEASON-1-THE-SEAM.md section 12), and again on 2026-10-26 for the target outlines (the first post's Targeting line: the target's yellow outline and the ally pick's green one; docs/TARGET-OUTLINES.md), and again on 2026-10-26 for the command help (the first post's Keys line: `/cf help`'s lines fill the chat box on a click and say more on a hover; docs/COMMAND-HELP.md), and again on 2026-10-27 for the stair and slab seats (the Locks post becomes 'Locks and benches' with a Benches line: crouch and right-click a stair or a slab the right way up, both hands empty or the Breach weapon in combat mode, let go of crouch to sit, crouch or jump to stand, not in a fight; the Unarmed post's Berserk line: a free stair or slab in reach seats you instead, outside a fight; docs/SEATS.md), and again on 2026-10-27 for the teleport requests (a Teleports post after the Around-the-world post, which at 1,865 characters has no room for a line: /tpa and /tpahere with the [Accept] and [Deny] buttons or /tpaccept and /tpdeny, at once on Accept, the 60 s lapse and the 60 s after a Deny, one request out at a time, the worlds (the End with a Pass, the Quarry with your own time, never a Breach, not in a fight), /tptoggle kept across logins, /cf help teleport; docs/TELEPORT-REQUESTS.md), and again on 2026-10-27 for the Mob Nets (a Mob Nets post after the Packs post, since the Around-the-world post at 1,865 characters has no room for a line: the empty net's catch and what travels with the mob, the release on a block (a chest or a door only while sneaking) or from a dispenser, the 1 in 4 break after the mob is out, the survival worlds, their Nether and End where you may build and never the gates' landings, not in a fight, what slips the net, Confluence Caches as the source and /cf net, no /cf trade; docs/MOB-NETS.md), and again on 2026-10-27 for the Confluence Caches (a Confluence Caches post after the Scenarios post, since the Around-the-world post at 1,865 characters has no room for a line: every 45 to 90 minutes of play in the overworld wilds, 40 to 120 m away, the told players within 160 m and their direction, the map pennant and its guide, one shared take-only window, a Mob Net always, the purse, the goods, 20 minutes or 30 seconds once emptied, the ground put back and the bowl lifted, a restart fading them, where they never land; the Mob Nets post's "Confluence Caches drop them" now true; docs/CACHES.md), and again on 2026-10-27 for the death marker's Remove (the Waypoints post's Your death line: right-click the skull on the map and answer Remove, the items staying where they fell, or Waypoint here to mark the spot; the post at 1,864 characters; docs/DEATH-MARKER.md), and again on 2026-10-27 for the mounts (a Riding post after the Around-the-world post, which at 1,865 characters has no room for a line: the Stable Master on the hub's training island by the yard and his lessons in Yen, one per animal and for good (cow and sheep ¥500, wolf ¥1,000, phantom ¥5,000), the first lesson's saddle, the vanilla mounts needing none; the saddle click on a grown cow or sheep or your own tamed, grown wolf, the off hand beside an empty hand or a Breach weapon for combat mode, the saddle kept, the lead, rider, hub and town rules; steering with the sprint key, the jump, the one-block step and the beat-late answer; getting off by crouch, C or /cf mount off, and with the head under water; /cf mount phantom, its flight, crouch to sink, the fresh press after landing to get off, /cf mount off anywhere with the float down, nobody else aboard, the 30 s rest; the main world and the frontier only, the walls (a ring, the hub's grounds, the ceiling, the flying area's edge at 4,000 m); fights (no mounting, put down, Evade and a cast off a walking mount, "Land first." on the phantom, a knockback off any mount, boat or horse); /cf mount list; the post at 1,883 characters; docs/MOUNTS.md), and again on 2026-10-28 for the town outpost (a Towns post after the Around-the-world post, before Riding: the Towns line moved out of Around the world, now at 1,366 characters, beside the four town settings in player words, the mob ban among them for the first time, and the outpost: one 3 x 3 away from the town for ¥22,500 bought by the mayor or an assistant in its centre chunk, never touching the town or within 8 chunks of another, beside the 64 chunks and no growing from it, its plots, its own four settings after a copy of the town's, info, release with nothing refunded, no spawn; the post at 1,468 characters; docs/FEEDBACK-2026-10-28.md items 3 and 4), and again on 2026-10-28 for the travelling trader (the Mob Nets post's Getting nets line names it, that post now at 1,234 characters, and a post of its own after Mob Nets: a visit about every hour of play near a player and their town, 40 minutes in plain sight with no invisibility, the arrival line, trading in any town for Yen with nothing bought, the net, saddles, leads, name tags and three changing wares in bundles at the content's prices, the shared stock, the 6 m reach and the bag, the Stable Master's lesson still needed to ride, netting it with its stock, /cf trader; the post at 1,215 characters; docs/TRAVELLING-TRADER.md), and again on 2026-10-28 for the mouse wheel on a chest (the Around-the-world post's Sorting line, the Packs post at 1,878 characters having no room: in a chest, barrel, shulker box or pack the wheel over a stack moves one item at a time, up into the container and down into the bag, and down over your own stack pulls a matching one out; the post at 1,565 characters; protocol 27, docs/FEEDBACK-2026-10-28.md item 5), and again on 2026-10-28 for the town mob ban (the Towns post's Settings line: with hostile mobs off, endermen and spiders are removed too and no enderman teleports in, a mob that attacks you there is removed on sight and only your own hit spares it for 8 s; the Towns post at 1,623 characters; the round's posts all under 1,900: Around the world 1,565, Towns 1,623, Mob Nets 1,234, The travelling trader 1,215; docs/FEEDBACK-2026-10-28.md item 2). And again on 2026-10-28 for the market hall's split and the Chronicler's finds (the market post: six vendors at their booths in the market hall, the Smith with blocks, materials and tools and the dailies, the Grocer with food, farming goods and mob drops, the Auctioneer named with a pointer to its own post, the finds bought by the Chronicler; the professions' Finds lines: the Chronicler buys them at fixed prices, the Mining line's Smith; the posts: The market 1,854, Mining 1,876, Excavating 1,640, Farming 1,632, Fishing 1,631 characters; docs/FEEDBACK-2026-10-28-B.md items 2 and 4). And again on 2026-10-28 for the Auctioneer and the stable stall (a post of its own, The Auctioneer, after The market: the villager at the market hall's back counter, /cf auction from anywhere in the hub, what sells (made things, not plain goods: anything enchanted, potions and tipped arrows, shulker boxes, fireworks, banners with patterns, written books and maps, anything renamed, trimmed or dyed; never Breach gear, Mob Nets, finds or anything else of Confluence's), posting with the enchanted diamond pickaxe as the example, the price for the whole stack typed as 5000, 5,000 or 5k, 7 days and 10 at once, no fees and the Yen paid whole even offline, the eleven categories, the tooltip's lines, the sorts, Buy, the mailbox and Collect, My listings, /cf auction list and post; the post at 1,511 characters; the Riding post's Stable Master line: the Town Portals island, beside the path, that post at 1,891 characters; the round's posts all under 1,900: The market 1,854, The Auctioneer 1,511, Riding 1,891, Mining 1,876, Excavating 1,640, Farming 1,632, Fishing 1,631; 51 posts, 20, 20 and 11 on the wiki; the travelling trader post has stood at 1,452 characters since round 7's review, not the 1,215 above; docs/FEEDBACK-2026-10-28-B.md items 1 and 3). And again on 2026-10-28 in the round's review (the Quarry post's Tickets line: no vendor buys them, and the Auctioneer will not list them, the post at 1,892 characters; the Confluence Caches post's First come line: a find for the Chronicler, not a market find, the post at 1,721 characters; docs/FEEDBACK-2026-10-28-B.md "Fixed in review (2026-10-28)"). And again on 2026-11-10 for the warps (a Warps line in the Teleports post: /warp set <name> for five named places of your own in the survival worlds, their Nether or their End, names up to 24 characters with spaces and one of a kind across the server, /warp <name> with /home's hold, at once from the hub or the Quarry, never from a Breach, the End with the Wilds Pass, /warp list or a bare /warp with the [Go] buttons, /warp menu, invite and request with [Accept] and [Deny] within 60 s, shared warps never counting toward the five, leave, remove and delete, the map's pennants with Guide here only and the order a very full map drops them in; the Around-the-world post's Homes line points to it; the posts: Teleports 1,896, Around the world 1,606 characters; still 51 posts, so no wiki pin moves; docs/WARPS.md). And again on 2026-11-15 in the warps' review (the Warps line's last sentence now reads as the fill order: a very full map keeps, in order, your waypoints, your warps, shared warps, the party's, the Seam's, dropping the last; Teleports 1,895 characters; docs/WARPS.md "Fixed in review (2026-11-15)"). And again on 2026-11-15 for feedback round 10, in one release with the warps (a new post, The post office, after The Auctioneer: death chests at the nearest safe spot with their timer, yours alone for 45 minutes and anyone's for the last 15, mailed at 60, the Postmaster's Collect and Collect early for ¥500 + ¥100 a stack capped at ¥5,000, Send with ¥100 postage, Breach leftovers mailed, the Auctioneer's mail, the login line, the toast, the hub map's count and the HUD envelope, /cf mail; the opening post's Death penalty line points to it and its Keys line says the map sees through glass and zooms out to 1:16; Around the world gains Modes (the mode you logged out in comes back) and Show an item (/hand and [hand]), its Personal loot line names the post office and its closing paragraph is shorter; Towns gains Plot groups and the chunk option; Packs' dump line reaches the owner's plots within 9 chunks; The market's Smith line names ores, buckets and every tier to netherite with raw metals dearer than ingots for Second Smelt, the other vendors' lines are shorter with the new goods, and a Not sold line says curios are found, not bought, beside the Auctioneer and the Chronicler; the Auctioneer's mail goes to the post office; Waypoints' death line keeps the death chest; the posts: Classes and specs 1,868, Around the world 1,877, Towns 1,892, The market 1,888, The Auctioneer 1,544, The post office 1,556, Waypoints 1,855, Packs 1,897 characters; 52 posts, The world 21; docs/FEEDBACK-2026-11-15.md). And again on 2026-11-22 for feedback round 11 (Teleports' Warps line is the waystones: a Waystone from the Quartermaster, its frame, the name box or /warp set <name>, walking in to go stone to stone at once, dormant until mended, the 3-block bubble, a command-set warp keeping /warp <name> until a waystone takes its name; Around the world's Personal loot line gains the wilds' structure containers (your own roll, kept until emptied, a break drops only your copy), its Homes and Sorting lines and closing line shorter; Packs gains Upgrades (Filter, Magnet and Larder, unlocked once at the Quartermaster) and its Chest titles and Dump chests lines move to a new post, Chest titles, after it; the posts: Around the world 1,894, Teleports 1,880, Packs 1,593, Chest titles 881 characters; 53 posts, The world 22; docs/FEEDBACK-2026-11-21.md). And again on 2026-11-23 for the phantom's range (the Riding post's Where line: no flying-area edge, the ceiling kept; Bibidi: "Let's remove the cap"). And again on 2026-11-23 for the loading screen (a Joining line in the Beyond the default kit post: the loading screen, Esc, the first join's hub arrival and welcome page; docs/LOADING-SCREEN.md). And again on 2026-11-23 for the permission ranks (the Quarry hub post's platform line: a Builder's changes there last until the weekly reset; docs/PERMISSION-RANKS.md; then a new post, Settlements, after Towns, whose 1,895 characters had no room: buying a Settler's settlement with /cf town buy or the Warden's Buy, the map's for-sale mark; 312 characters; 54 posts; in the review the same day, /cf town buy <price> with the price shown first and nothing taken after a re-price; 430 characters). And again on 2026-11-24 for Crop Sense (the Farming post's Crop Sense line: frames only with a hoe in hand, cocoa framed again). And again on 2026-12-06 for the combat overhaul's release (round CO8c): the classes section rewritten from classes.json (11 classes, their abilities by unlock level, combat mode on R, the stats, upgrades and loadouts; the Fights post re-keyed; today's Expertises, Disciplines, Talents and Mastery gone). And again on 2026-12-07 for the CO8c review (the Joining post's Empty Class slot and Breach kit lines: the join prompt, the kit weapon by class, the cantrips as class stats; Your old character says what carried over and what did not; answers 22 to 25). Refresh it whenever the data, classes.json or the professions content changes. Each block between the rules is one Discord post: keep it under 1,900 characters (this comment is not posted).; 2026-12-14 for the jobs revamp J1 (Professions became Jobs: eleven jobs to level 100, Hunting now Scavenger, Swimming new, the From 51 lines), and in its review the same day (P1: the rules post split into The rules and From 51 to 100, every job post trimmed under 1,900, now held by tools/wiki-lib.test.mjs; 50 posts, Jobs 13; the review's fixes in the lines: Mother Lode II and Heartwood II to 75%, Double Hook a fish, Potent Brew's Swiftness and Leaping, the swim pose and the caps, Wall Kick's fall, one air jump, Wide Dig and Felling sparing placed blocks, built snow golems and reinforcements paying nothing) -->
 
 # Confluence: classes and specs
 
-Every character plays an **Expertise** (a class; there are 8) and one of its two **Disciplines** (a spec: Tank, Damage or Healer). Each Expertise levels on its own.
+Every character plays a **class** (there are 11) and each class levels on its own to 50. XP goes to the class in your Class slot; the others keep their levels. Pick one with `/cf class <class>` or right-click its Sigil (`/cf class sigils` gives the ones you lack); change only out of combat, never in a boss fight or a Breach room with a live pack.
 **Where to find this guide:** <https://github.com/bibidi-thegent/confluence-join-kit/blob/main/PLAYER-GUIDE.md> (its top line says when it last changed).
 
-**Your bar:** 1 2 3 4 core abilities, E and R utilities, Q Talent, F Signature, G Defensive, left click basic attack. Builders fill your resource, spenders use it; core abilities share a 1 s global cooldown. More unlock as you level (the Signature at 10, through a Trial).
-**Targeting:** Tab cycles enemies. In combat mode the mouse wheel picks your ally target in the party frames (heals go to it, else to the most injured nearby). Your target wears a yellow outline, your ally pick a green one.
-**Keys:** Shift rolls 6 m, briefly immune (2 charges, 8 s recharge). B toggles combat and survival mode, K opens the Spell Book, M the map (in the hub it marks the gates, the islands, the Calendar and the Records; in the wilds, an incursion; right-click a spot for a waypoint; it sees through glass and zooms out to 1:16). `/cf kit` picks your Discipline, `/cf loadout` your abilities, `/cf help` lists commands (click a line to fill it in, hover for more).
-**Kill skull:** a red skull by your target's name means a ready key would kill it now; that key (or Q) is outlined red.
+**Combat mode:** R turns it on and off. In combat mode keys 1 to 5 are your class's abilities and 6 and 7 your two consumables; out of it they are vanilla's hotbar again. The hub, the Breaches and an incursion's ring hold it on. Your class's weapon in hand is your basic attack.
+**Your bar:** five of the class's eight abilities, chosen on the Class screen (click the Class slot in your inventory); more unlock at levels 1, 3, 6, 10, 15, 22 and 30. Three loadouts per class (`/cf loadout 1|2|3`), each with its own bar, upgrades and consumables.
+**Stats:** Power, Haste, Vitality, Guard, Focus and Spirit grow with the class level; Attunement points and Breach gear add more (`/cf stats`). Abilities scale on Weapon Damage (WD) and Heal Power (HW). Health is 10,000 plus 125 a Vitality point.
+**Upgrades:** one point at each even level from 32 to 50; every ability has two upgrades (`/cf upgrades`).
+**Keys:** M the map, K the Jobs book, V town edit mode, B the build editor (build tools). Change them in Options > Controls.
 **Death penalty:** dying in the survival world resets your XP levels and leaves your bag in a death chest (hotbar slot 1, armour, off-hand, shulker boxes and Breach gear stay): see The post office.
 
-**READY** specs work end to end; **PREVIEW** specs say what is not in yet. **Gear:** the Outfitter sells class pieces and inscribes cantrips (small stat boosts); relics from bosses carry two.
-
--# s = seconds, m = metres. Numbers are base values before gear and Talent picks.
-
----
-
-**Talents and Mastery**
-**Talent (Q):** opens at level 10. Its ring fills as you earn it and turns gold with a chime when ready. Six are provisional, lit by a spender or builder count for now.
-**Talent picker:** in the Spell Book's Q row, pick your path and one of two choices in each of three rows (out of combat; `/cf loadout` too).
-**Mastery:** at level 20, pick a stat boost in the Spell Book's Mastery row (Bulwark and Stormcaller so far).
+-# s = seconds, m = metres. WD = Weapon Damage, HW = Heal Power; numbers are base values before stats and upgrades.
 
 ---
 
 **Fights: pressure, threat and healing**
-**Pressure:** melee enemies wear down the player they fight: a light hit every 1.5 s within 3 m, 2% of your health scaled by the tier (1.2% in Breach I, 3.2% in V). A Shield Wall facing them blocks it and a roll skips it.
-**Boss auras:** from phase 2 the Warden burns everyone in its arena 3% every 2 s; the Astronomer's starlight, the Curator's fumes (inside the rotunda) and the Hostess's music 2% every 2 s. No dodging them; barriers soak them.
-**Damage over time:** a hexcaster's Ring of Thorns bleeds (1.5%/s for 5 s), a skitter's Lunge poisons (1%/s for 4 s), the Curator's Falling Frames burn. Grounding, Clarion Note and Petal Step cleanse them.
+**Pressure:** melee enemies wear down the player they fight: a light hit every 1.5 s within 3 m, 2% of 13,000 scaled by the tier. It only lands where combat mode is held (the hub, the Breaches, a ring).
+**Boss auras:** from phase 2 the Warden burns everyone in its arena 3% every 2 s; the Astronomer's starlight, the Curator's fumes (inside the rotunda) and the Hostess's music 2% every 2 s. No dodging them; shields soak them.
+**Damage over time:** a hexcaster's Ring of Thorns bleeds, a skitter's Lunge poisons, the Curator's Falling Frames burn. Field Dressing, Grave Tithe and Sanctuary Bell remove one harmful effect.
 None of these kill on their own, but they leave you low for the next telegraph: healers work between the big hits.
-**Threat:** an enemy attacks whoever has the most threat on it, not the nearest player. Damage makes threat, five times as much for the tanks (Bastion, Mirage, Rampart); heals count half. An enemy switches only when someone passes its target by 10%. Taunts (Shield Call, Beckon, Defiance Flare, Phantom Host, Bulwark Wall, Wall Slam) pull it onto you for a few seconds. Let the tank open the pull.
-**Heal numbers:** heals float green over the healed player, your log names both sides ("Bob healed you 570") and the healed player hears a soft chime. Healing past full turns a quarter of the overheal into a shield (up to 10% of health, 6 s), so an early heal is not wasted.
-**Meter:** in a party during a Breach or Manor run, a live damage and healing meter (DPS, share, HPS) stands over the combat log. Bind Toggle meter (Options > Controls > Confluence combat, unbound at first) to show it solo or hide it. When a run ends, everyone's damage, healing, overheal, damage taken, deaths and top abilities open on a screen (Esc closes it) and in chat; `/cf meter` shows them again.
+**Threat:** an enemy attacks whoever has the most threat on it, not the nearest player. Damage makes threat, five times as much for a Guardian; heals count half. An enemy switches only when someone passes its target by 10%. Taunts (Iron Challenge, Stand Between, Corpse Swap, Hollow Colossus) pull it onto you for a few seconds; only a Guardian's taunt moves an Unstoppable enemy.
+**Heal numbers:** heals float green over the healed player, your log names both sides ("Bob healed you 570") and the healed player hears a soft chime. Healing past full turns a quarter of the overheal into a shield (up to 10% of health, 6 s).
+**Meter:** in a party during a Breach or Manor run, a live damage and healing meter (DPS, share, HPS) stands over the combat log. Bind Toggle meter (Options > Controls, unbound at first) to show it solo or hide it. When a run ends, everyone's damage, healing, overheal, damage taken, deaths and top abilities open on a screen (Esc closes it) and in chat; `/cf meter` shows them again.
 
 ---
 
-**Bulwark · Bastion** (role: Tank, 12,000 health; READY: fully playable)
-**Resource:** Fortitude, 0 to 100, starts empty. Builders and your basic attack fill it on hit, each Shield Wall block adds 5; spenders use it. Drains 5 a second out of combat.
-**1 Hammerfall**: 400 to everything in a 90° 4 m cone. No cooldown. +12 Fortitude.
-**2 Seismic Line**: 0.6 s cast, 620 and a 40% slow for 3 s down a 12 m line. 8 s cooldown. +16.
-**3 Runefall**: a 4 m circle at your cursor (20 m) lands 0.5 s later for 460. 6 s cooldown. +14.
-**4 Guardian's Verdict**: costs 40. 800 to your target (4 m); heals you for 30% of it.
-**E Shield Bash**: 200 and interrupts a cast (4 m). 12 s cooldown.
-**R Rallying Rune**: clears slows and roots, +30% speed for 3 s. 20 s cooldown.
-**Q Reprisal**: charges when a heavy or lethal telegraph that had you inside lands without hurting you (block or evade) or Aegis Dome collapses; halfway per spender. Leaps to your target (20 m) for 850.
-**F Aegis Dome**: a 6 m dome at your cursor for 8 s: telegraphs deal 80% less inside (not lethal ones). Each softened hit is a charge (up to 5); it ends in an 8 m burst of 1,500 + 500 a charge (max 4,000). 90 s cooldown.
-**G Shield Wall**: hold up to 2 s at half speed: blocks non-lethal hits from the front 120°, reflects 15% (up to 600 a hit). 10 s cooldown. (Its ally cover is not in yet.)
-**Left click Shield Strike**: 160 split across a 90° 4 m cone. +4.
-**Play it:** Runefall the pack, Seismic Line down it, Hammerfall the gaps; spend 40 on Guardian's Verdict (your self-heal). Shield Wall frontal hits, Aegis Dome before big telegraphs. Lead every pull.
-**Gear:** class piece Aegis (shield, off-hand): -10% damage taken as a Bulwark. Cantrips: Sturdy (-6% damage taken, rare), Vigorous (+6% max health), Quickstep (-15% evade recharge).
-**Mastery (20):** Unbreakable (-5% damage taken) or Vanguard (+5% move speed).
+**Mage** (weapon: a blaze or breeze rod)
+**Plays:** Casts spells of frost/water, fire/lava, earth/stone, and wind from range.
+**1 Ember Lance** (6 s): A 30 m fire bolt: 150% WD, then burning for 40% WD over 4 s.
+**1 Rime Shard** (8 s): A frost shard after a 1 s cast: 180% WD and slowed 30% for 3 s.
+**3 Gale Step** (12 s): Dash 8 m the way you walk; a gust throws enemies within 3 m back 3 m for 50% WD.
+**6 Stonewake** (14 s): Stone spikes along a 12 m line, 2 m wide: 140% WD, regular enemies rooted 1.5 s.
+**10 Tidewall** (20 s): A 150% HW shield on you or an ally for 6 s; when it breaks, attackers within 4 m are slowed 40%.
+**15 Magma Pool** (18 s): After a 1 s cast, a 5 m lava pool for 6 s: 38% WD a second, and enemies keep burning as they leave.
+**22 Squall Pillar** (25 s): A 4 m cyclone for 3 s that pulls enemies to its centre, 30% WD every 0.5 s.
+**30 Fourfold Fall** (60 s): After a 2 s cast, fire, frost, stone and wind strike a 6 m circle in turn, 4 x 210% WD; each can Clash.
 
 ---
 
-**Bulwark · Warbreaker** (role: Damage, 10,500 health; PREVIEW: Fissures and the Fault Lines bonus are not in yet)
-**Resource:** Fortitude, 0 to 100, starts empty. Builders and your basic attack fill it on hit, spenders use it. Drains 5 a second out of combat.
-**1 Rupture**: 0.6 s cast, 1,350 to the first enemy in a 5 m line. 6 s cooldown. +20 Fortitude. (Its Fissure is not in yet.)
-**2 Hammerfall**: 400 to everything in a 90° 4 m cone. No cooldown. +12.
-**3 Seismic Line**: 0.6 s cast, 620 and a 40% slow for 3 s down a 12 m line. 8 s cooldown. +16.
-**4 Breaking Blow**: costs 60. 0.8 s cast, 1,150 to your target (4 m). (The Fissure bonus, 1,438, is not in yet.)
-**E Bulwark Charge**: charge a target 8 to 25 m away: 400 and a 1 s knockdown on regular enemies. 15 s cooldown.
-**R Stonegrip**: 300 to each enemy in a 12 m line, 4 m wide; roots regular enemies 2 s. 18 s cooldown.
-**Q Breach**: charges when a heavy ability hits an enemy mid-windup; half a charge per spender. Strikes your target (8 m) for 900 (its Fissure comes later).
-**F Aegis Dome**: a 6 m dome at your cursor for 8 s: telegraphs deal 80% less inside (not lethal ones); bursts on enemies when it ends. 90 s cooldown.
-**G Shield Wall**: hold up to 2 s at half speed: blocks non-lethal hits from the front 120°. 10 s cooldown.
-**Left click Shield Strike**: 160 split across a 90° 4 m cone. +4.
-Hammerfall, Seismic Line and Shield Strike hit 30% harder as a Warbreaker.
-**Play it:** Bulwark Charge in, then Rupture and Seismic Line for Fortitude, Hammerfall between. Spend 60 on Breaking Blow, best on an enemy winding up: it charges Breach.
-**Gear:** class piece Aegis (shield, off-hand): -10% damage taken as a Bulwark. Cantrips: Keen (+5% damage), Hastened (-5% cooldowns, rare), Surging (+10% damage below 50% health, rare).
-**Mastery (20):** Unbreakable (-5% damage taken) or Vanguard (+5% move speed).
+**Rogue** (weapon: a sword)
+**Plays:** Quick and stealthy with bursty stabs and slashes.
+**1 Twin Cut** (5 s): Two quick slashes, 2 x 35% WD; the second makes the target bleed for 20% WD over 4 s.
+**1 Slip** (10 s): Dash 6 m through enemies; your next sword hit within 2 s deals +40%.
+**3 Smoke Veil** (30 s): Stealth for 4 s at +20% speed: regular enemies lose you, bosses keep you; attacking ends it.
+**6 Gutting Thrust** (12 s): A thrust for 130% WD; +100% if the target is bleeding, and the bleed is spent.
+**10 Caltrop Scatter** (18 s): Throw a 4 m patch 8 m for 6 s: enemies in it are slowed 40% and take 15% WD a second.
+**15 Hooked Return** (20 s): Hook an enemy within 15 m and appear behind it: 70% WD, slowed 50% for 2 s.
+**22 Second Skin** (45 s): The next 2 hits within 6 s miss you; each miss resets Slip.
+**30 Ribbon Dance** (60 s): A 3 s blur between up to 5 enemies within 5 m, 8 strikes of 45% WD spread among them; nothing hits you meanwhile.
 
 ---
 
-**Stormcaller · Tempest** (role: Damage, 9,000 health; READY: fully playable)
-**Resource:** Charge, 0 to 100, starts full. Refills 5 a second in combat (25 out of combat); builders add a little on hit, spenders use it.
-**1 Arc Bolt**: 1.2 s cast, 540 and 1 Static on your target (30 m). No cooldown. +8 Charge.
-**2 Tesla Coil**: a 4 m coil at your cursor (30 m) zaps 3 times over 6 s, 220 and 1 Static each, and slows enemies inside 20%. 15 s cooldown. +3 per zap.
-**3 Volt Lance**: costs 25. Instant 1,050 to your target. 4 s cooldown.
-**4 Thunderline**: costs 30. 1 s cast, 1,400 to everything in a 25 m line. 8 s cooldown.
-**E Shock**: 200 and interrupts a cast (30 m). 12 s cooldown.
-**R Kinetic Jets**: clears slows and roots, +30% speed for 3 s. 20 s cooldown.
-**Q Thunderstrike**: lit while your target is Saturated (5 Static). Consumes all its Static for 300 + 250 a stack (1,550 at 5), once a second, without breaking your cast.
-**F Ion Storm**: 3 s rooted channel on an 8 m circle at your cursor: 6 strikes, each 1,200 in 2.5 m and +2 Static; everything struck ends Saturated. 90 s cooldown.
-**G Arc Barrier**: absorbs up to 2,700 non-lethal damage for 8 s; when it breaks, regular enemies within 6 m are stunned 1.5 s. 60 s cooldown.
-**Left click Arc Zap**: 140 to your target. +3 Charge, no Static.
-**Play it:** stay at range. Arc Bolt and Tesla Coil stack Static; at 5 your target is Saturated, so press Q between casts. Keep Volt Lance on cooldown and line packs up for Thunderline. Ion Storm saturates a whole pack: follow it with Thunderstrike. Arc Barrier before a hit you can't dodge.
-**Gear:** class piece Storm Rod (blaze rod, weapon): 10% shorter cooldowns as a Stormcaller. Cantrips: Keen (+5% damage), Hastened (-5% cooldowns, rare), Focused (+10% resource gain).
-**Mastery (20):** Conductor (+10% resource gain) or Quickened (-5% cooldowns).
+**Ranger** (weapon: a bow or crossbow)
+**Plays:** Fires arrows from a bow/crossbow with added effects.
+**1 Barbed Nock** (6 s): Loads your next arrow: 200% WD and a bleed of 60% WD over 6 s.
+**1 Snarebolt** (12 s): Loads your next arrow: it roots a regular enemy 2 s, or slows a boss 40% for 3 s.
+**3 Vault Back** (14 s): Leap 7 m backwards; your next shot within 3 s is fully drawn at once.
+**6 Split Fletch** (10 s): Loads your next arrow: it splits into 5 in a 40 degree fan, 60% WD each.
+**10 Cinder Tip** (15 s): Loads your next arrow: it bursts in 3 m for 210% WD and leaves fire on the ground for 4 s.
+**15 Tracker's Brand** (20 s): Brand a target within 40 m for 10 s: every player deals +10% to it and your arrows curve towards it.
+**22 Field Dressing** (40 s): Heal you or an ally within 10 m for 150% HW over 6 s and remove one bleed or poison.
+**30 Skyfall Quiver** (60 s): Channel while still: 12 volleys rain on a 6 m circle within 35 m over 2 s, 90% WD each.
 
 ---
 
-**Stormcaller · Conduit** (role: Healer, 9,000 health; READY: fully playable)
-**Resource:** Charge 0-100, starts full, refills 5/s in combat (25 out); builder heals on the hurt add a little.
-**1 Arc Mend**: heals your ally target 570 (30 m). +6 Charge.
-**2 Mending Gale**: 90° 15 m cone: heals the 3 most injured inside (you too) 420. 8 s cooldown. +4 per ally healed.
-**3 Living Current**: costs 40. Heals your ally target 1,200, then 3 jumps (12 m) of 200 to the most injured; a jump with nobody hurt strikes the nearest enemy for half.
-**4 Surge**: costs 30. Heals your ally target 2,000 plus a 10% barrier for 4 s. 45 s cooldown.
-**E Faraday Cage**: ally nearest your cursor (else you): 15% barrier for 6 s. 20 s cooldown.
-**R Grounding**: cleanses your ally target (bleeds, burns, poisons, slows, roots), heals 300. 15 s cooldown, off the GCD.
-**Q Jumpstart**: charges when you or an ally drops below 35% (once/10 s), halfway per spender (heals too). Heals the most injured other ally 900 (else you 400), strikes your target 280 + 160 per Static (cashed).
-**F Ion Storm**: 3 s rooted channel at your cursor: 6 strikes of 1,200 (2.5 m each). 90 s cooldown.
-**G Arc Barrier**: absorbs 2,700 non-lethal damage for 8 s; breaking stuns regular enemies in 6 m. 60 s cooldown.
-**Left click Arc Zap**: 140 to your target. +3 Charge.
-**Options:** Charged Ward (2%/s for 8 s), Volt Lance, Shock, the Stormcaller pools; shared damage hits at 79%.
-**Play it:** Mend fills, Gale for groups, Current for big drops, Surge for the ally about to drop; Cage heavy hits, Ground poisons.
-**Trial (10):** Lifeline's Charge: heal 15,000, 3 Groundings, 2,500 caged.
-**Gear:** Storm Rod (blaze rod): -10% cooldowns as a Stormcaller. Cantrips: Focused (+10% resource gain), Hastened (-5% cooldowns, rare), Vigorous (+6% max health).
-**Mastery (20):** Conductor (+10% resource gain) or Quickened (-5% cooldowns).
+**Warrior** (weapon: an axe)
+**Plays:** Expert at building momentum with an axe for chunky damage.
+**Resource:** Momentum, 0 to 5.
+**1 Haft Rush** (10 s): Charge an enemy within 10 m: 80% WD and +2 Momentum.
+**1 Wide Hew** (6 s): A 180 degree swing in 4 m: 140% WD to all, +1 Momentum per enemy hit (at most 2).
+**3 Iron Hide** (30 s): For 6 s you take 30% less, and every hit taken gives +1 Momentum.
+**6 Felling Blow** (8 s): Spends all Momentum: 120% WD + 45% WD per Momentum (345% at 5).
+**10 Rallying Roar** (40 s): You and allies within 12 m deal +15% for 8 s and gain a 50% HW shield.
+**15 Splitting Stomp** (16 s): Leap up to 8 m and land: 190% WD in 4 m, regular enemies stunned 0.5 s.
+**22 Unbroken** (90 s): For 8 s you cannot drop below 1 health, and you heal for 30% of the damage you deal.
+**30 Landslide** (60 s): For 8 s Momentum is held at 5 and every axe swing hits everything in a 4 m cone.
 
 ---
 
-**Shade · Nightblade** (role: Damage, 10,500 health; PREVIEW: Shadowstep, stealth, the from-behind bonuses, Doppelgangers and Phase Shift are not in yet)
-**Resource:** Veil, 0 to 100, starts empty. Builders and your basic attack fill it on hit, spenders use it. Drains 5 a second out of combat. (Elusive charges are not in yet.)
-**1 Shadowstep**: meant to step behind your target and strike. Not in yet: the press does nothing.
-**2 Shadow Shank**: 395 to your target (4 m). No cooldown. +14 Veil. (Its from-behind bonus is not in yet.)
-**3 Cutthroat**: costs 45. 0.5 s cast, 1,030 to your target (4 m).
-**4 Umbral Volley**: 0.8 s cast, 680 to everything in a 15 m line. 8 s cooldown. +18.
-**E Vanish**: 4 s of stealth. Not in yet.
-**R Umbral Spike**: 200 and interrupts a cast (15 m); +15 Veil if it interrupts. 12 s cooldown.
-**Q Backstab**: lit while you stand behind your target (its rear 120°, within 5 m; flanking comes with the Nightblade pass). Strikes it for 1,250; rests 6 s.
-**F Doppelgangers**: clones that strike and echo your hits. Not in yet.
-**G Phase Shift**: negates your next 3 non-lethal hits. Not in yet.
-**Left click Umbral Jab**: 150 to your target. +3 Veil.
-**Play it:** build with Shadow Shank and Umbral Volley (line the pack up), spend 45 on Cutthroat. Interrupt casts with Umbral Spike for extra Veil. Your F and G do nothing yet, so Shift is your only answer to a telegraph: keep a charge spare. Step behind your target whenever Backstab is off its rest.
-**Gear:** class piece Umbral Lantern (soul lantern, off-hand): evade recharges 10% faster as a Shade. Cantrips: Keen (+5% damage), Quickstep (-15% evade recharge), Surging (+10% damage below 50% health, rare).
-**Mastery (20):** none yet.
+**Summoner** (weapon: a shovel)
+**Plays:** Conjures undead creatures to do the fighting for them.
+**Resource:** Souls, 0 to 5.
+**1 Grave Call** (8 s, 3 charges): A shambler claws up where you point (15 m) for 30 s: melee 30% WD a hit once a second; 30% of your max health.
+**1 Marrow Bowman** (12 s): A skeleton archer for 25 s: 35% WD an arrow every 1.5 s from 20 m; 20% of your max health.
+**3 Corpse Swap** (15 s): Swap places with your unit nearest where you point (20 m); it taunts regular enemies within 5 m for 3 s.
+**6 Soul Rend** (10 s): Spends all Souls on an enemy within 25 m: 70% WD + 40% WD per Soul; each Soul spent also heals your units 20%.
+**10 Bone Lattice** (30 s): A 150% HW shield on you or an ally within 20 m for 8 s.
+**15 Pale Chorus** (20 s): For 6 s your units attack 40% faster and their hits slow 20%.
+**22 Grave Tithe** (25 s): Your unit nearest where you point (20 m) crumbles: allies within 8 m of it heal 100% HW, and a 3 s ward there cleanses one harmful effect.
+**30 Hollow Colossus** (90 s): Costs 3 Souls, 1 s cast: the great undead where you point (15 m) for 20 s, 100% of your max health; slams 3 m for 90% WD every 2 s and taunts.
 
 ---
 
-**Shade · Mirage** (role: Tank, 12,000 health; PREVIEW: taunts and threat work; Elusive, Phantom Lash, Doppelgangers and Phase Shift are not in yet)
-**Resource:** Veil, 0 to 100, starts empty. Your basic attack and interrupts fill it, spenders use it. Drains 5 a second out of combat. (Elusive charges, your main defence, are not in yet.)
-**1 Phantom Lash**: meant as your threat builder. Not in yet: the press does nothing.
-**2 Phantom Host**: costs 30. 780 to everything in a 5 m circle at your cursor (15 m), all taunted 6 s. 12 s cd. (Its extra-enemy bonus is not in yet.)
-**3 Afterimage**: costs 20. 680 in a 90° 4 m cone. 12 s cd. (Its heavy-hit dodge is not in yet.)
-**4 Umbral Knives**: costs 25. 1,160 to the first enemy in an 8 m line. 5 s cd.
-**E Beckon**: taunts your target (25 m) for 4 s: it attacks you and hits you 10% softer. 12 s cd. (Its Elusive charge is not in yet.)
-**R Umbral Spike**: 200 and interrupts a cast (15 m); +15 Veil if it interrupts. 12 s cooldown.
-**Q Shadow Retort** (provisional): charges on every third spender on your target until Elusive negations land. Strikes your target (5 m) for 860.
-**F Doppelgangers**: not in yet.
-**G Phase Shift**: not in yet.
-**Left click Umbral Jab**: 150 to your target. +3 Veil.
-Shared Shade damage hits at 68% as a Mirage.
-**Play it:** you hold threat now (your damage counts five times) and taunt with Beckon and Phantom Host, but Elusive, your main defence, is not in: soak with your health and Shift. Build Veil with Umbral Jab and Umbral Spike interrupts; Phantom Host gathers the pack, then Umbral Knives and Afterimage. For the full tank kit, play Bastion.
-**Gear:** class piece Umbral Lantern (soul lantern, off-hand): evade recharges 10% faster as a Shade. Cantrips: Sturdy (-6% damage taken, rare), Vigorous (+6% max health), Quickstep (-15% evade recharge).
-**Mastery (20):** none yet.
+**Tamer** (weapon: a spear)
+**Plays:** Summons tamed animals to do the fighting for them.
+**1 Hunt Signal** (6 s): Your companion leaps at an enemy within 30 m for 180% WD and keeps on it.
+**1 Stand Between** (20 s): Your companion rushes to you or an ally within 20 m, taunts regular enemies within 5 m for 3 s and takes 40% less for 5 s.
+**3 Tend the Pack** (25 s): Your companion heals 40% of its health and you heal 100% HW.
+**6 Pack Howl** (45 s): 3 extra wolves for 12 s, 40% WD a bite each.
+**10 Shared Hide** (30 s): For 8 s, 40% of the damage you take goes to your companion within 10 m, which takes 30% less of it.
+**15 Pin Down** (14 s): Your next spear lunge (within 10 s) roots a regular enemy 2 s (slows a boss 40%) and your companion's next hit on it crits.
+**22 Bounding Ride** (20 s): Ride your companion for 4 s at +60% speed; when you leap off it pounces for 120% WD.
+**30 Alpha Bond** (90 s): 15 s: your companion grows half again in size, deals +45%, and its hits heal you for 20% of their damage.
 
 ---
 
-**Warcaster · Rampart** (role: Tank, 12,000 health; READY: fully playable)
-**Resource:** Heat 0-100, cools 8/s. Hot at 70+: +10% damage. A builder at 100 Overheats: builders locked 2 s, then 50.
-**Heat Sink:** spent Heat fills your shell (44 each, max 4,200), which soaks 25% of hits (heavy: 70%); allies in 6 m get 11 a Heat.
-**1 Gauntlet Volley**: 865 to your target, 433 to others in a 60° 12 m cone, 3x threat, +300 shell. 5 s cd. +20 Heat.
-**2 Arc Shot**: instant 330 to your target (20 m). +16.
-**3 Breaker Line**: costs 20. 1 s cast, 1,075 in a 20 x 3 m line. 8 s cd.
-**4 Bulwark Wall**: costs 25. A 10 m wall at your cursor for 6 s: 1,450 and a 4 s taunt in 3 m; crossers slowed 50%. 10 s cd.
-**E Defiance Flare**: taunts your target and all in 4 m for 4 s; they hit you 10% softer. 12 s cd.
-**R Disruptor**: 200 along your facing (20 m), interrupts. 12 s cd.
-**Q Backlash**: charges when an enemy hit breaks a barrier on you or empties your shell; half per 24 Heat spent. 1,080 to your target.
-**F Sunder Beam**: rooted 3 s beam (40 x 4 m) you steer slowly: 520 every 0.25 s, +2 Heat, 30% less taken. 90 s cd.
-**G Vent Shield**: vents all Heat into a shield (27 each, max 2,600) for 8 s; ends an Overheat. 45 s cd.
-**Left click Arc Round**: 140 along your facing. +3 Heat (99 at most).
-**Options:** Ironclad (+2,000 shell), Force Wall (cover), Grav Sigil, Thermal Jets, Recoil Blast, the pools; shared damage at 74%.
-**Play it:** build Hot, spend into the shell, wall packs, Flare strays; Vent Shield big hits, Overheats. **Wallwright** (Q Wall Slam): 3 enemies in 3 m of a wall, or 36 Heat spent (target only): 520 each, 2 s taunt.
-**Trial (10):** Rampart's Line: absorb 3,000, 10 taunts, 5 Bulwark Walls.
-**Gear:** Warstaff (breeze rod): +10% damage as a Warcaster. Cantrips: Sturdy (-6% taken, rare), Vigorous (+6% health), Quickstep (-15% evade recharge).
-**Mastery (20):** none yet.
+**Brawler** (weapon: empty hands)
+**Plays:** Well trained fists with heavy blows and water like reflexes.
+**Resource:** Flow, 0 to 100.
+**1 Four-Count** (6 s): 4 fast punches, 4 x 30% WD; the last knocks back 3 m; +20 Flow.
+**1 Sidestep** (8 s, 2 charges): A short 4 m dash the way you walk (2 charges); an attack dodged gives +25 Flow and makes your next punch a heavy.
+**3 Rising Palm** (12 s): An uppercut for 110% WD; regular enemies are launched and stunned 1 s; you may jump once more in the air within 2 s.
+**6 Tidebreak** (10 s): Spends all Flow in a 5 m cone: 70% WD + 1.5% WD per Flow (220% at 100).
+**10 Still Water** (30 s): A 2 s guard: every hit on you is stopped and answered for 200% WD, +50 Flow each.
+**15 Undertow** (14 s): Pull an enemy within 12 m to you: 80% WD, slowed 30% for 3 s.
+**22 Second Breath** (45 s): Heal 30% of your max health over 6 s and shed slows and roots; allies within 6 m heal half as much.
+**30 Breaking Tide** (60 s): For 8 s every punch lands twice and Flow does not drain; it ends in a 4 m burst of 200% WD.
 
 ---
 
-**Warcaster · Bombard** (role: Damage, 10,000 health; READY: fully playable)
-**Resource:** Heat 0-100, cools 8/s. Hot at 70+: +10% damage. A builder at 100 Overheats: builders locked 2 s, then 50.
-**Standoff:** +10% damage on enemies 8 m or more away (edge to edge), on top of Hot.
-**1 Arc Shot**: instant 330 to your target (20 m). +16 Heat.
-**2 Flak Burst**: 1,015 in a 60° 14 m cone. 5 s cd. +18 a press.
-**3 Siege Shell**: costs 25. 1 s cast, 1,265 to the first enemy along your facing (20 m). 9 s cd.
-**4 Breaker Line**: costs 20. 1 s cast, 1,075 in a 20 x 3 m line. 8 s cd.
-**E Disruptor**: 200 along your facing (20 m), interrupts. 12 s cd.
-**R Recoil Blast**: 300 in a 60° 6 m cone, knocks regular enemies back 6 m and throws you 8 m back. 16 s cd.
-**Q Redline Round**: lit while your Heat is 80 to 99, dark while Overheated. 1,210 to your target (20 m), Hot and Standoff on top; rests 6 s.
-**F Sunder Beam**: rooted 3 s beam (40 x 4 m) you steer slowly: 520 every 0.25 s, +2 Heat, 30% less taken. 90 s cd.
-**G Vent Shield**: vents all Heat into a shield (27 each, max 2,600) for 8 s; ends an Overheat. 45 s cd.
-**Left click Arc Round**: 140 along your facing. +3 Heat (99 at most).
-**Options:** Mortar (lands 1.5 s later), Concussion Shell (knockdown), Grav Sigil, Thermal Jets, the Warcaster pools; all in full.
-**Play it:** stay 8 m out; Flak Burst and Arc Shot to Hot, Siege Shell and Breaker Line to spend; never let a builder hit 100; Recoil Blast when they close in. **Siegebreaker** (Q Shockline): 3 enemies in your facing 20 x 4 m line, or 4 builder hits on your target: 260 each.
-**Trial (10):** Bombard's Range: 40 Standoff hits, 5 Siege Shells while Hot, 5 Recoil Blasts.
-**Gear:** Warstaff (breeze rod): +10% damage as a Warcaster. Cantrips: Keen (+5% damage), Hastened (-5% cooldowns, rare), Surging (+10% damage below 50% health, rare).
-**Mastery (20):** none yet.
+**Guardian** (weapon: a sword and a shield)
+**Plays:** Classic sword and board to slash and smash the enemy.
+**1 Shield Rush** (10 s): Charge an enemy within 10 m behind your shield: 100% WD, regular enemies stunned 1 s.
+**1 Iron Challenge** (12 s): The target and regular enemies within 6 m of it attack you for 4 s; you take 10% less per enemy (at most 30%).
+**3 Rim Strike** (8 s): A shield rim bash for 100% WD that interrupts a cast.
+**6 Crosscut** (9 s): 2 sword strikes, 2 x 95% WD; +50% if you blocked in the last 3 s.
+**10 Standard of Iron** (40 s): Plant your banner for 10 s: allies within 6 m take 15% less and heal 10% HW a second.
+**15 Counterguard** (14 s): For 1.5 s your shield blocks from every side, and each blocked hit returns 100% WD.
+**22 Intercept** (20 s): Leap to an ally within 15 m; for 5 s their next 2 hits strike you instead at 30% less; they gain a 100% HW shield.
+**30 Unyielding Wall** (90 s): For 8 s your shield blocks all round and you walk at full speed blocking; it ends in a 6 m slam of 250% WD.
 
 ---
 
-**Mender · Weaver** (role: Healer, 9,000 health; READY: fully playable)
-**Resource:** Motes 0-6 (pips), start 3, refill to 3 out of combat. One held 12 s in combat, or pushed out by a seventh, heals the most injured 2%.
-**Seeds:** up to 3 per unit (not drawn yet), gone 15 s after the last; each on an ally heals 36/s; Blossom and Q bloom them.
-**1 Seedmend**: heals your ally target 400 and plants 1 Seed. +1 mote.
-**2 Blossom**: costs 2. Snaps to the ally nearest your cursor: the 3 most injured within 6 m heal 440 + 220 per Seed bloomed.
-**3 Renewal**: costs 3. 1.5 s cast, heals your ally target 2,300; never blooms.
-**4 Thorn Lash**: 290 and 1 Seed on your target (25 m). +1 mote.
-**E Petal Step**: glide up to 12 m; the landing cleanses bleeds, burns, poisons, slows, roots within 3 m. 18 s cd.
-**R Bark Skin**: costs 1. Your ally target gets a 20% barrier for 8 s. 25 s cd.
-**Q Verdant Burst**: lit while you or an ally carry 3 Seeds: blooms them, 210 + 105 each, and 300 to your target. Solo, your target's 3 burst, 150 + 155 each.
-**F Wellspring**: 10 m, snapped to the ally nearest your cursor, 6 s: the 5 most injured inside heal 4%/s, enemies take 1,100/s. 90 s cd.
-**G Cocoon**: 2 s rooted, immune to non-lethal hits, can't act (G or Esc ends it); then 1.7%/s for 10 s. 60 s cd.
-**Left click Mote Flick**: 145. No mote, no Seed.
-**Options:** Rescue Vine, Stifle, Unfurl, Entangle, the Mender pools; shared damage at 98%.
-**Play it:** plant, then bloom: Seedmend the tank to 3 Seeds (108/s), Blossom a seeded group, Renewal big drops, Bark Skin heavy hits, Petal Step bleeds. Spend motes.
-**Trial (10):** Weaver's Garden: heal 12,000, 2,500 by Blossom, 3 Petal Step cleanses.
-**Gear:** Lifeward (totem of undying, off-hand): +10% resource gain as a Mender. Cantrips: Focused (+10% resource gain), Hastened (-5% cooldowns, rare), Vigorous (+6% max health).
-**Mastery (20):** none yet.
+**Djin** (weapon: a trident)
+**Plays:** Utilized the limbs of boss creatures like projected extensions of themselves.
+**1 Echoing Fist** (6 s): A vast dark Warden's arm punches out from behind you at an enemy within 8 m: 80% WD in 2 m around it, knocked back.
+**1 Skull Choir** (12 s): A lasting limb: three Wither skulls over your shoulder for 8 s; each second one flies at your target within 25 m for 18% WD and withers it (8% WD over 2 s).
+**3 Wingbeat** (14 s): A Dragon's wing lifts you 6 m and glides you 10 m forward; enemies within 3 m of the take-off are knocked back.
+**6 Deepeye** (18 s): A lasting limb: an Elder Guardian's eye on a stalk beams an enemy within 20 m for 10 s: 15% WD a second, and its attacks are 20% slower.
+**10 Horn Rush** (12 s): Ravager horns burst from you as you dash 10 m: 75% WD to the enemies in your path, regular enemies thrown aside.
+**15 Crystal Tether** (25 s): An end crystal over you or an ally within 20 m for 8 s heals them 25% HW a second and takes 30% of enemies' hits on them; it can break.
+**22 Bone Mantle** (40 s): A Wither's ribcage closes round you for 8 s: you take 30% less, and arrows, fireballs and wind charges bounce back.
+**30 Full Manifestation** (90 s): For 10 s you may hold 4 lasting limbs and each acts two thirds faster; your next 2 limb abilities in it cost no cooldown.
 
 ---
 
-**Mender · Blight** (role: Damage, 9,000 health; PREVIEW: Seeds, blooms and motes work; Siphon's tether is not in yet)
-**Resource:** Motes as the Weaver's; a drifting one heals the most injured ally, never you.
-**Seeds:** your builders seed enemies (at most 3, gone 15 s after the last, not drawn yet); they never heal. A spender blooms the Seeds on what it hits; a bloom on your target bursts onto enemies within 4 m for 40% of what they added.
-**1 Spirit Bolt**: 1.2 s cast, 465 and 1 Seed on your target (30 m). +1 mote.
-**2 Siphon**: 180 and 1 Seed on your target (25 m). +1 mote. (Its tether is not in yet.)
-**3 Heartrot**: costs 3. 620 + 400 per Seed bloomed on your target. 6 s cd.
-**4 Wither**: costs 2. 1 s cast, 1,120 + 135 per Seed bloomed in a 20 m line. 8 s cd.
-**E Stifle**: 150 and interrupts a cast (30 m); a stopped cast takes 2 Seeds. 12 s cd.
-**R Unfurl**: +30% speed for 3 s; your next cast of 1.5 s or less within 3 s is instant. 20 s cd.
-**Q Reap**: opens for 4 s after 10 s on the same target (the tether route comes later). 1,000 to it (30 m).
-**F Wellspring**: a 10 m spring snapped to the ally nearest your cursor, 6 s: enemies take 1,100 a second, the 5 most injured allies heal 4% (not you). 90 s cd.
-**G Cocoon**: 2 s rooted channel, immune to non-lethal hits, unable to act (G or Esc ends it); then 1.7%/s for 10 s. 60 s cd.
-**Left click Mote Flick**: 145. No mote.
-**Play it:** seed, then cash in: Spirit Bolt and Siphon seed your target, Heartrot blooms three for 1,820 and bursts onto its neighbours, Wither a seeded pack. Stay on one target for Reap, Stifle casters. On Overgrowth, Thornburst opens when one spender blooms 3+ Seeds.
-**Gear:** Lifeward (totem of undying, off-hand): +10% resource gain as a Mender. Cantrips: Focused (+10% resource gain), Keen (+5% damage), Hastened (-5% cooldowns, rare).
-**Mastery (20):** none yet.
+**Paladin** (weapon: a mace)
+**Plays:** Using the power of the light to fight off foes while healing allies with each strike.
+**1 Sunlance** (6 s): A lance of light for 470% WD; the most injured ally near the target heals for 17% of the damage.
+**1 Hallowed Leap** (14 s): Leap to a point or an ally within 15 m and land as a mace smash: 320% WD in 3 m, allies there heal 80% HW.
+**3 Ward of Dawn** (20 s): A 150% HW shield on you or an ally within 25 m for 8 s.
+**6 Searing Halo** (12 s): A ring of light in 6 m: 140% WD to enemies, 60% HW to allies.
+**10 Kindle** (6 s): After a 1.5 s cast, heal an ally within 30 m for 250% HW (not yourself).
+**15 Daybreak Chain** (16 s): A beam hits an enemy and jumps to 2 more (120% WD each), then to 2 injured allies (90% HW each).
+**22 Sanctuary Bell** (60 s): A 6 m zone for 6 s: allies inside cannot drop below 1 health, and each loses one harmful effect.
+**30 Noonfall** (90 s): After a 1 s cast, an 8 m column of light: 420% WD to enemies; allies inside heal 300% HW and deal +20% for 8 s.
 
 ---
 
-**Bladesinger · Dirge** (role: Damage, 10,500 health; READY: the Song and Crescendo work; its own pass (options, a Trial, tuning) comes later)
-**Resource:** Cadence 0-100, starts empty. Keening Edge +25 a hit, basic +4; Verses (spenders) cost 25. 1.5 s without a core press or swing (or out of combat): drains 25/s.
-**Song:** 8 m (not drawn yet), every 2 s in combat at tier 1/2/3 (34/67/100 Cadence, held over the beat): 90/180/270 split among the enemies inside you hit in the last 4 s.
-**1 Lament**: costs 25. 1,500 to your target (4 m). 8 s cd.
-**2 Requiem**: costs 25. 540 in a 90° 6 m cone, +25% per Song tier (945 at 3). 10 s cd.
-**3 Verse of Steel**: costs 25. 940 to your target (4 m).
-**4 Keening Edge**: 330 in an 8 m line. +25 Cadence.
-**E Discord**: 200 in a 60° 10 m cone, interrupts casts, stuns regular enemies 1 s. 20 s cd.
-**R Glissando**: glide up to 15 m; 300 within 3 m of the landing. 15 s cd.
-**Q Counterpoint**: lit 4 s on your fourth builder/spender switch. 800 to your target (10 m).
-**F Crescendo**: 3 s half-speed dance, Cadence held at 100: 300 within 6 m a second; finale 1,800 within 10 m, allies in 10 m heal 8% + 10% barrier 4 s. Evade or knockdown cuts it. 90 s cd. (Shared until the Dirge pass.)
-**G Hold the Note**: 30% less non-lethal damage for 7 s; Cadence holds. 45 s cd.
-**Left click Spin Note**: 150 split within 3 m. +4 Cadence.
-**Options:** Tuning Fork, Lullaby (sleep 4 s until hit), Allegro, the pools.
-**Play it:** alternate Keening Edge and Verses (lights Q); Lament on cooldown, Requiem from a full bar. **Choirmaster** (Q Chorus): 4 notes from the Song's strikes, then 360 to every enemy in your Song you hit in the last 4 s.
-**Gear:** War Horn (goat horn): +10% move speed as a Bladesinger. Cantrips: Keen (+5% damage), Hastened (-5% cooldowns, rare), Surging (+10% damage below 50% health, rare).
-**Mastery (20):** none yet.
+**Druid** (weapon: a hoe)
+**Plays:** Attuned with nature they use its grace to fight while also healing their allies.
+**1 Thornlash** (6 s): A vine whip at 25 m for 190% WD; pulls a regular enemy 3 m towards you.
+**1 Sproutmend** (8 s, 2 charges): Heal you or an ally within 30 m for 260% HW over 8 s (2 charges).
+**3 Briar Snare** (15 s): A 4 m bramble patch for 5 s: regular enemies entering are rooted 2 s, all take 20% WD a second.
+**6 Pollen Cloud** (12 s): A 5 m cloud for 6 s: enemies take 25% WD a second, allies heal 20% HW a second.
+**10 Heartwood Ward** (25 s): For 8 s you or an ally take 25% less, and heal 10% HW each time you are hit.
+**15 Leaf on the Wind** (20 s): A long 10 m leap with a slow fall; allies you pass over move 30% faster for 4 s.
+**22 Meadow Rising** (30 s): After a 1.5 s cast, an 8 m circle within 30 m blooms: allies inside heal 360% HW over 6 s.
+**30 Elderwood Sentinel** (90 s): An old tree wakes for 12 s where you point (20 m): slams 3 m for 200% WD every 2 s, its roots heal allies within 6 m 40% HW a second.
 
 ---
 
-**Bladesinger · Cantor** (role: Healer, 10,500 health; READY: fully playable)
-**Resource:** Cadence 0-100, starts empty; basic +4. 1.5 s with no core press or swing, or out of combat: -25/s.
-**Song (Hymn):** 8 m (not drawn yet), every 2 s in combat: at 34/67/100 Cadence heals the 2 most injured inside 125/220/310 (nobody alone).
-**1 Mending Measure**: 300 in an 8 m line; a hit heals your ally target in the Song, else its most injured, 420 (alone: you, half). +25 Cadence.
-**2 Soothing Arc**: costs 20. 120° 10 m arc: 3 most injured heal 400.
-**3 Aria**: costs 40. 1 s cast: ally target 1,400 (25 m).
-**4 Sustain**: costs 20. Ally target, else the most injured (25 m): 1.5%/s for 10 s. 10 s cd.
-**E Sanctuary Leap**: to the ally nearest your cursor (20 m): 15% barrier 6 s (else you). 20 s cd.
-**R Clarion Note**: up to 3 allies in a 120° 10 m arc, afflicted first: cleanse bleeds, burns, poisons, slows, roots; +200. 15 s cd, off GCD.
-**Q Answering Chord**: lit 4 s when you or an ally takes a heavy hit (half per spender hit): heals the one hit (else the most injured) 1,100, 550 to the nearest enemy.
-**F Crescendo**: 3 s half-speed dance: 300/s within 6 m, then 1,800 within 10 m; allies there heal 8% + 10% barrier 4 s. Evade or knockdown cuts it. 90 s cd.
-**G Hold the Note**: 7 s: 30% less non-lethal damage, Cadence holds. 45 s cd.
-**Left click Spin Note**: 150 split in 3 m. +4 Cadence.
-**Options:** Verse of Steel, Caesura, Resonance, Allegro, the pools; shared damage at 72%.
-**Play it:** heal by fighting: land Mending Measure, keep Cadence over 34 for the Hymn, Aria big drops.
-**Trial (10):** Cantor's Refrain: heal 12,000 (2,500 by Mending Measure), 3 Clarion cleanses.
-**Gear:** War Horn (goat horn): +10% move speed as a Bladesinger. Cantrips: Focused (+10% resource gain), Vigorous (+6% max health), Hastened (-5% cooldowns, rare).
-**Mastery (20):** none yet.
-
----
-
-**Duelist · Fencer** (role: Damage, 10,500 health; PREVIEW: Openings, finishers, dashes, Flèche and Riposte are not in yet: most of the kit does nothing today)
-**Resource:** Poise, 0 to 100, starts full. Refills 15 a second (25 out of combat); your moves cost it, your basic attack adds 5. (Openings, the combo points finishers spend, are not in yet; only Q counts them.)
-**1 Quick Lunge**: costs 13. 380 to your target (5 m). No cooldown.
-**2 Twin Pass**: a dash through enemies and back. Not in yet.
-**3 Remise**: a finisher. Not in yet: it costs 25 Poise and deals nothing.
-**4 Coup Mortel**: a finisher and execute. Not in yet: it costs 18 Poise and deals nothing.
-**E Beat**: 200 and interrupts a cast (6 m). 12 s cooldown.
-**R Light Feet**: +30% speed for 4 s. 20 s cooldown. (Casting at full speed is not in yet.)
-**Q Touché**: opens for 4 s when a finisher spends 5 Openings on your target: Quick Lunge it 5 times (Q counts them, 1/5 to 5/5), then press Remise. 1,000 to it (5 m).
-**F Flèche**: five darting lunges. Not in yet.
-**G Riposte**: a 1 s parry. Not in yet.
-**Left click Rapier Thrust**: 150 to each enemy in a 5 m line. +5 Poise.
-**Play it:** today Quick Lunge, Rapier Thrust, Beat, Light Feet and Touché work. Lunge five times, Remise, then Q; swing Rapier Thrust while Poise refills, Beat a cast, Light Feet to reposition. With no working F or G, Shift is your only defence. Play a fully playable spec for real runs.
-**Gear:** class piece Twin Rapier (iron swords, one per hand): +6% damage each as a Duelist, +4% more with both. Cantrips: Keen (+5% damage), Hastened (-5% cooldowns, rare), Quickstep (-15% evade recharge).
-**Mastery (20):** none yet.
-
----
-
-**Duelist · Reaver** (role: Damage, 10,500 health; PREVIEW: Openings, finishers, bleeds, dashes, Flèche and Riposte are not in yet: most of the kit does nothing today)
-**Resource:** Poise, 0 to 100, starts full. Refills 15 a second (25 out of combat); your moves cost it, your basic attack adds 5. (Openings, the combo points finishers spend, are not tracked yet.)
-**1 Quick Lunge**: costs 13. 380 to your target (5 m). No cooldown.
-**2 Raking Cut**: costs 16. 360 to each enemy in a 90° 7 m cone. 6 s cooldown. (Its bleed restart and its wait for a blinking bleed are not in yet: it is usable any time.)
-**3 Lacerate**: a finisher with a bleed. Not in yet: it costs 25 Poise and deals nothing.
-**4 Balestra**: a dash-strike finisher. Not in yet.
-**E Beat**: 200 and interrupts a cast (6 m). 12 s cooldown.
-**R Light Feet**: +30% speed for 4 s. 20 s cooldown. (Casting at full speed is not in yet.)
-**Q Open Vein** (provisional): opens for 4 s on every third spender on your target (Lacerate counts) until bleeds land. 380 to it (5 m).
-**F Flèche**: five darting lunges. Not in yet.
-**G Riposte**: a 1 s parry. Not in yet.
-**Left click Rapier Thrust**: 150 to each enemy in a 5 m line. +5 Poise.
-**Play it:** today Reaver is Quick Lunge and Raking Cut. Open with Raking Cut into the pack, Lunge your target, Raking Cut again on cooldown, and swing Rapier Thrust while Poise refills. Three Lacerates light Open Vein. Beat a cast. No bleeds, F or G yet, so lean on Shift for telegraphs.
-**Gear:** class piece Twin Rapier (iron swords, one per hand): +6% damage each as a Duelist, +4% more with both. Cantrips: Keen (+5% damage), Hastened (-5% cooldowns, rare), Quickstep (-15% evade recharge).
-**Mastery (20):** none yet.
-
----
-
-**Marksman · Sharpshooter** (role: Damage, 9,000 health; READY: fully playable)
-**Resource:** Focus, 0 to 100, starts full. Refills 12 a second once you have stood still 0.75 s, 3 while moving, 25 out of combat; builders add more, spenders cost it.
-**1 Kill Shot**: costs 35. 1.75 s rooted cast, 1,950 to your target (40 m). 10 s cooldown.
-**2 Piercing Shot**: costs 30. Instant 1,300 to everything in a 40 m line. 8 s cooldown.
-**3 Heartseeker**: costs 35. Instant 770 to your target (35 m). No cooldown.
-**4 Sighting Shot**: 1.5 s cast, 670 to your target (40 m). No cooldown. +12 Focus.
-**E Silencing Shot**: 200 and interrupts a cast (35 m); +20 Focus if it does. 12 s cooldown.
-**R Tumble**: roll 8 m the way you are moving (backward when standing); you stay Steady. No immunity. 12 s cooldown.
-**Q True Shot**: lit once you have stood still 1.5 s with your target within 40 m and in sight. 980 to it; rests 6 s.
-**F Deadeye Volley**: locks your target and 4 more enemies in a 60° 40 m cone; 2 s later each still in sight takes 3,500, your target 7,000. 90 s cooldown.
-**G Disengage**: leap 12 m backward, immune for 0.4 s; the 4 m circle you left slows enemies 40% for 3 s. 40 s cooldown.
-**Left click Quick Shot**: 130 to your target. +2 Focus.
-**Steady Aim:** stand still 1.5 s and you deal 6% more until you move.
-**Play it:** pick a spot far back and stand still: you turn Steady, Focus refills fast and True Shot lights. Kill Shot on cooldown, Piercing Shot through lined-up packs, Sighting Shot to build, Heartseeker to dump Focus. Tumble out of a telegraph without losing Steady; Disengage when something reaches you.
-**Gear:** class piece Longbow (bow, weapon): +10% damage as a Marksman. Cantrips: Keen (+5% damage), Hastened (-5% cooldowns, rare), Surging (+10% damage below 50% health, rare).
-**Mastery (20):** none yet.
-
----
-
-**Marksman · Trapper** (role: Damage, 9,000 health; READY: fully playable)
-**Resource:** Focus, 0 to 100, starts full. Refills 12 a second standing still or while a trap of yours is out, 3 while moving, 25 out of combat.
-**1 Blast Trap**: costs 35. A 4 m trap at your cursor (30 m): 2,250 to everything in it and a 1 s knockdown on regular enemies. 12 s cooldown.
-**2 Spike Trap**: a 2.5 m trap at your cursor (30 m): 500 when it springs. 3 s cooldown. +8 Focus when it springs.
-**3 Trip Shot**: costs 35. 720 to your target (30 m); your armed traps within 8 m of it leap onto it and spring.
-**4 Drawn Shot**: 1 s cast, 480 to your target (35 m). No cooldown. +8 Focus.
-**E Snare Trap**: a 3 m trap: 200, roots regular enemies 2 s, slows everything caught 40% for 3 s. 18 s cooldown.
-**R Silencing Shot**: 200 and interrupts a cast (35 m); +20 Focus if it does. 12 s cooldown.
-**Q Quarry Shot**: opens for 4 s when your target springs one of your traps, or on every third spender on it. 950 to it (30 m); rests 6 s.
-**F Deadeye Volley**: locks your target and 4 more in a 60° 40 m cone; 2 s later each still in sight takes 3,500, your target 7,000. 90 s cooldown.
-**G Disengage**: leap 12 m backward, immune for 0.4 s, leaving a 4 m slow. 40 s cooldown.
-**Left click Quick Shot**: 130 to your target. +2 Focus.
-**Traps:** arm 1 s after placing and spring once when an enemy steps in; at most 3 out (a fourth replaces the oldest), 30 s each.
-**Play it:** lay traps where the pack will walk: Spike Trap under your target, Blast Trap on the pack, Snare Trap on the dangerous one. Keep one out so Focus refills on the move. Trip Shot throws your traps onto an enemy that avoids them.
-**Gear:** class piece Longbow (bow, weapon): +10% damage as a Marksman. Cantrips: Keen (+5% damage), Hastened (-5% cooldowns, rare), Focused (+10% resource gain).
-**Mastery (20):** none yet.
-
----
-
-**Beyond the default kit**
-
-Each spec above shows its default loadout. Every Expertise has 8 core and 5 utility options, plus a few per Discipline: `/cf loadout` swaps your 4 core and 2 utility picks, Talent path and rows (out of combat); `/cf loadout reset` restores the default. The Spell Book (K) explains each option and the level or Trial that unlocks it. `/cf kit list` shows all 16 Disciplines.
-
+**Joining**
 **Joining:** a loading screen shows the art, a progress bar and tips until the ground around you is drawn; Esc skips it once loaded, or any time after 10 s. On your first join you arrive straight in the hub and a welcome page lists the controls with your own keys: click Continue to start.
+**Empty Class slot:** join with no class slotted and the chat and a title say how to pick one, at each join until you do.
+**Breach kit:** its weapon follows your class (a Guardian also gets a shield in the off hand, a Brawler hand wraps that count as fists); cantrips give class stats: Keen +5 Power, Vigorous +5 Vitality, Hastened +5 Haste, Sturdy +6 Guard, Focused +10 Focus, Surging +10 Power below half health, Swift +5% move speed.
+**Your old character:** the combat overhaul's release started every class at level 1. Expertise levels and XP did not carry over; your wallet, gear, packs, vault, earned Deeds, records, cosmetics, chapters done, jobs and town did. Breach Hound kept your kills; Every Hat starts over on classes; Trials and the class dailies are gone; Trial and Mastery titles stay yours but are no longer earned; Quickstep works as Swift; an old class piece is the nearest class's (an Umbral Lantern is now a Rogue's Twin Rapier). Core gates stay at 15; chapter XP echoes once to each class reaching the chapter's level.
 
 ---
 
@@ -360,10 +189,10 @@ Each spec above shows its default loadout. Every Expertise has 8 core and 5 util
 **Sorting:** the inventory's Sort button sorts the bag (never the hotbar), right-click for the mode; the Vault tab beside Packs opens your Breach vault. In a chest, barrel, shulker box or pack, the mouse wheel over a stack moves one item at a time: up into the container, down into your bag.
 **Personal loot:** a Breach or Manor chest opens your own share (gear, bottles, lapis, at most one book); what you leave comes home: gear to the vault, the rest to your bag, or to the post office when it is full. A wilds structure's chest, barrel, chest minecart or chest boat (crouch) holds your own roll, kept until emptied; breaking one drops only your copy.
 **The Manor:** enter at the Raid Gate on the hub's east terrace. The Hostess holds the ballroom (interrupt her Crescendo); the foyer and the cask stacks come in waves. In the Soiree each boss room pays its loot, relic and Shards (5 to 15) once a week, after that only XP and tokens (`/cf raid lockouts`). Dropped? Log back in within 5 minutes to rejoin the run.
-**Modes:** you log back in to the mode (combat or survival) you logged out in; the hub and the Breaches are always combat, the Quarry survival.
+**Combat mode:** R turns it on and off anywhere; the hub, the Breaches and an incursion's ring hold it on.
 **Show an item:** `/hand` posts your held item in chat as [Item] (hover: its tooltip; click: a look at it), or type `[hand]` in any chat line. To your town while town chat is sticky (`/t`); one every 5 s.
 
-Found a bug? Post it in the Discord with your Discipline, the key you pressed and what happened.
+Found a bug? Post it in the Discord with your class, the key you pressed and what happened.
 
 ---
 
@@ -387,7 +216,7 @@ Found a bug? Post it in the Discord with your Discipline, the key you pressed an
 **Steer:** W, A, S and D go the way you look, the sprint key (not a double-tap of W) about a third faster, Space jumps, and it steps up a whole block. The server moves it, so it answers a beat late. Crouch (C in combat mode) or `/cf mount off` gets you off, and the animal is itself again. Your head under water gets you off too.
 **The phantom:** `/cf mount phantom` calls it under you. It flies where you look: W to go, Space to climb, crouch to sink; let go and it hovers. To get off, land, let go of crouch and press it again: a crouch held from the air never drops you. `/cf mount off` works anywhere; in the air you float down with no fall damage. Nobody else can climb on. It rests 30 s after it leaves.
 **Where:** the main world and the frontier, never the Nether, the End, the hub, the Breaches or the Quarry. An incursion's ring and the hub's grounds are walls; the phantom also meets a ceiling over the build limit, but no edge: fly as far as you like.
-**Fights:** no mounting or calling in a fight, and a fight puts you down. Evade or a cast gets you off a walking mount (no charge spent); on the phantom they wait: "Land first." A knockback now takes you off any mount, boat or horse.
+**Fights:** no mounting or calling in a fight, and a fight puts you down. A cast gets you off a walking mount (no charge spent); on the phantom they wait: "Land first." A knockback now takes you off any mount, boat or horse.
 `/cf mount list` shows your lessons and how to ride each.
 
 ---
@@ -452,25 +281,33 @@ Found a bug? Post it in the Discord with your Discipline, the key you pressed an
 
 ---
 
-# Professions
+# Jobs
 
 **The rules**
-**Cap 50:** ten professions level on their own from 1 to 50 (about 84,000 XP to 30, 395,000 to 50): Mining, Excavating, Lumberjack, Farming, Fishing, Smithing, Alchemy, Hunting, Acrobatics and Unarmed.
-**Where:** XP pays in every survival world (the main world, the frontier and their Nethers and Ends) and the Quarry; never in the hub or a Breach.
-**Each has** a Knack (always on, growing every level), ranks at set levels ("Rank 1 unlocked: Ore Sense"), Mining, Farming and Fishing a Sense (Mining's is the Prospector's Fork's ping) and a Prime: right-click the tool (sneak + right-click the rod), then use it within 10 s; 180 s cooldown. The newer five start theirs with a sneaking right-click (Acrobatics has none).
+**Eleven jobs**, each levelling on its own from 1 to 100: Mining, Excavation, Lumberjack, Farming, Fishing, Smithing, Alchemy, Scavenger, Acrobatics, Swimming and Unarmed. Hunting is now Scavenger, with your Hunting level.
+**Where:** XP pays in every survival world (the main world, the frontier and their Nethers and Ends) and the Quarry; never in the hub or a Breach. Jobs never add to a class's abilities or stats; the few that touch a fight (Unarmed's fists and Slip, Fleet Foot, Scavenger's loot) work on wild mobs in the survival worlds whatever your class, and Unarmed's fist bonus and the Brawler's fists do not stack (the higher lands).
+**Each has** a Knack (always on, growing every level to 50), ranks at set levels ("Rank 1 unlocked: Ore Sense"), Mining, Farming and Fishing a Sense (Mining's is the Prospector's Fork's ping) and a Prime: right-click the tool (sneak + right-click the rod), then use it within 10 s; 180 s cooldown. The station, weapon and fist jobs start theirs with a sneaking right-click (Acrobatics and Swimming have none). A Prime's top rank comes at 50.
 **Placed blocks pay nothing:** no XP, Knack roll or finds from a block any player placed, or from generator stone, basalt and obsidian.
 **Over-fishing:** after ten catches in one spot it gives junk and no XP until you move a few blocks; a catch reeled in within 1 s of the cast pays nothing.
-**Party share:** party members in the same world within 50 m share profession XP: each gets 1.5 x the XP / the sharers (two get 0.75 each). On by default; the leader types `/cf party share off` (or `on`).
-**Spell Book (K):** the Professions tab shows each profession's Knack, ranks and Prime with their numbers and next unlock. `/cf professions` lists your levels.
-**HUD:** in survival mode the resource bar and Evade charges step aside; hold a tool or a weapon, look at a station or punch with an empty hand, and the bar under your health becomes its XP bar (name and level left, XP right), its Prime right of the bars (a cooldown ring, "Ready", "Primed", "Active").
+**Party share:** party members in the same world within 50 m share job XP: each gets 1.5 x the XP / the sharers (two get 0.75 each). On by default; the leader types `/cf party share off` (or `on`).
+**HUD:** hold a tool or a weapon, look at a station or punch with an empty hand, and the bar under your health becomes its XP bar (name and level left, XP right), its Prime right of the bars (a cooldown ring, "Ready", "Primed", "Active").
+
+---
+
+**From 51 to 100**
+**The road:** about 84,000 XP to 30, 395,000 to 50, 1.37 million to 75 and 2.93 million to 100. Levels 1 to 50 cost what they always did and every perk you had at your level is unchanged: your level and XP carried over, with 50 more levels to go.
+**Each job** gains a second Knack that grows from 51 to 100, more ranks at 60, 70, 80, 90 and 100, and its Prime a second top rank at 100: each job's post lists them under **From 51**.
+**Jobs book (K):** shows each job's Knacks, ranks and Prime with their numbers and next unlock. `/cf jobs` lists your levels (`/cf professions` still works).
 **Milestones:** every 10th level goes to your world's chat and the Discord events channel. The "Deep, Beast Sense: show / hide" key is unbound in Options > Controls > Confluence combat.
+**Never every drop:** the triple chances stop short of every block (Mother Lode II at 75%, Heartwood 75% at 100), so Deep Pockets and the Primes' top ranks keep mattering.
+**On the move:** Fleet Foot, the double jump, Wall Kick and the swim perks work where jobs pay, in survival game mode. One air jump a jump: a class's air jump (the Brawler's Rising Palm) and the double jump share it.
 
 ---
 
 **The Quarry:** a Peaceful world off the hub for digging in bulk: a desert of sand, a hill of stone, a forest of logs, with no scar on the worlds you live in.
 **Getting in:** the Quarry Gate, a sandstone arch beside the Raid Gate's terrace, north of the plaza's east arm. Step onto its sill with a Quarry Ticket in your bag: one ticket, one hour, and you arrive on the Quarry hub. The hour keeps running while you are out or logged off, and until it ends the gate lets you back in free. A bar shows the time left, with warnings at 5 and 1 minutes; at the end a dialog offers another ticket to stay, else you go to the hub with your bag. `/cf quarry` shows your tickets, your time and the next reset.
-**Tickets:** from Breach chests (10% a player at Breach I, 3 points more a tier, 25% at Warden's Breach), the Manor's chest (10% in the Rehearsal, 35% in the Soiree), Excavating from 25 (a rare find in the wilds, never in the Quarry itself), and the Town Warden sells them for ¥400. They stack and trade; no vendor buys them, and the Auctioneer will not list them.
-**Inside:** no hostile mobs, no combat mode (B is refused), and nothing hurts you: falls, lava, fire, water, cactus, TNT. A fall into the void puts you back on the Quarry hub; your hunger stays full. Professions pay in full (Acrobatics aside). TNT goes off here, and only here, so Breaker Charges work. Vanilla portals do nothing and a bed sets no spawn (an anchor explodes, as in any overworld); the platform's middle frame or `/cf hub` leaves.
+**Tickets:** from Breach chests (10% a player at Breach I, 3 points more a tier, 25% at Warden's Breach), the Manor's chest (10% in the Rehearsal, 35% in the Soiree), Excavation from 25 (a rare find in the wilds, never in the Quarry itself), and the Town Warden sells them for ¥400. They stack and trade; no vendor buys them, and the Auctioneer will not list them.
+**Inside:** no hostile mobs and nothing hurts you: falls, lava, fire, water, cactus, TNT. A fall into the void puts you back on the Quarry hub; your hunger stays full. Jobs pay in full (Acrobatics aside). TNT goes off here, and only here, so Breaker Charges work. Vanilla portals do nothing and a bed sets no spawn (an anchor explodes, as in any overworld); the platform's middle frame or `/cf hub` leaves.
 **The reset:** the Quarry is the Torn Ground, the Hollow's copy of ours, and every Sunday at 04:00 it re-forms from the same map: every hole filled, every tree standing, the platform and the pads where they stood. Warnings at 30, 10 and 1 minutes, in the Quarry and on Discord; anyone inside goes to the hub with their bag and keeps their time. Nothing built or left there is kept.
 
 ---
@@ -502,8 +339,8 @@ Found a bug? Post it in the Discord with your Discipline, the key you pressed an
 **Incursions:** the Hollow pushing through. Every 2 to 4 hours, while someone is out in the wilds (the main world or the frontier), a rift opens on open ground 150 to 350 m from one of you: never within 200 m of a town or 100 m of a home, nor near the spawn zone or the hub, and only one at a time. Everyone online reads "An incursion at X, Z: the Hollow is pushing through." in chat (a notice too, in the wilds), and it is posted in Discord.
 **The rift:** a disc of end stone, purpur and obsidian veins 18 m across, growing over 30 s, with a column of end rods at its centre. Your map (M) marks it with a purple diamond, or an arrow at the map's edge with its distance ("Incursion 340 m"). Its ground cannot be dug, built on or blown up, and when the incursion ends it heals back to the land it covered, block for block.
 **The boss:** once the disc has grown, the first player within 48 m brings it through: the **Hollow Juggernaut**, the **Hollow Hexcaster** (with skitters) or the **Hollow Bruiser** (and its twin). Breach V size, with half its health again for each extra player within 48 m when it steps through: bring friends.
-**The ring:** within 48 m (once its boss is out, above or below it too) everyone fights in combat mode, Wilds Pass or not (B will not switch to survival there); walk out and your own mode comes back. Dying costs what it costs in the wilds.
-**Rewards:** everyone who hit it and is online when it falls gets their next page of the Chronicle, ¥200, a trophy roll at their Hunting Knack chance (an end rod, dragon's breath or a shulker shell), a 25% chance at a Quarry Ticket and boss-kill XP (800 to 1,200). Ten incursions answered earn the Deed **Breachwatch** (+25 points, posted in Discord).
+**The ring:** within 48 m (once its boss is out, above or below it too) everyone fights in combat mode (R will not turn it off there); walk out and your own choice comes back. Dying costs what it costs in the wilds.
+**Rewards:** everyone who hit it and is online when it falls gets their next page of the Chronicle, ¥200, a trophy roll at their Scavenger Knack chance (an end rod, dragon's breath or a shulker shell), a 25% chance at a Quarry Ticket and boss-kill XP (800 to 1,200). Ten incursions answered earn the Deed **Breachwatch** (+25 points, posted in Discord).
 **Unanswered:** nobody within 48 m for 20 minutes, or an hour in all, and the rift heals with the boss gone and no rewards. A server restart heals a standing rift too.
 
 ---
@@ -527,7 +364,7 @@ Found a bug? Post it in the Discord with your Discipline, the key you pressed an
 
 ---
 
-**Deeds:** Confluence's achievements. Press **L** (Advancements) and open the **Confluence Deeds** tab: one icon per Deed, lit when earned, grey for what comes next. Earning one pops the toast and says "Deed earned: First Step (+10 points)". 28 in all: Breach clears (your first, the Warden's Breach, one with no deaths, one in each role), kills in Breaches (100, 1,000, 10,000), the Manor and the Curator's chests, profession levels (10, 25, 50, and the five gathering ones at 25), blocks, finds and ten hunting trophies, a night survived in the wilds (dusk to dawn, no dying or sleeping), the Wilds Pass, the dragon, the Nether Gate, 1,000 Quarry blocks, founding a town, a Breach in a party of four, healing, all sixty pages of the Chronicle, ten incursions answered and the Astronomer's Observatory cleared (The Other Sky). Three are secret: nothing in the tab and only "???" in /cf deeds until you stumble into them.
+**Deeds:** Confluence's achievements. Press **L** (Advancements) and open the **Confluence Deeds** tab: one icon per Deed, lit when earned, grey for what comes next. Earning one pops the toast and says "Deed earned: First Step (+10 points)". 28 in all: Breach clears (your first, the Warden's Breach, one with no deaths, one in each role), kills in Breaches (100, 1,000, 10,000), the Manor and the Curator's chests, job levels (10, 25, 50, and the five gathering ones at 25), blocks, finds and ten hunting trophies, a night survived in the wilds (dusk to dawn, no dying or sleeping), the Wilds Pass, the dragon, the Nether Gate, 1,000 Quarry blocks, founding a town, a Breach in a party of four, healing, all sixty pages of the Chronicle, ten incursions answered and the Astronomer's Observatory cleared (The Other Sky). Three are secret: nothing in the tab and only "???" in /cf deeds until you stumble into them.
 **Rewards:** Deed Points (10, 25 or 50 a Deed) on the new **Deed Points** board on the north-west terrace (`/cf top deeds`), and four titles nobody can buy: **the Breacher** (your first Breach clear), **Skitter Stomper** (100 Breach kills), **Gate Breaker** (the Warden's Breach) and **the Attentive** (Reader: the whole Chronicle); wear them at the Curator. No Yen or tokens. The rare ones are announced to the server and in Discord.
 **Already done it?** Your levels, the Wilds Pass, the Nether Gate and the Breaches you have cleared count at your first login, and so do your Breach kills. `/cf deeds` lists every Deed with your progress ("307/1,000"), your points and titles; `/cf deeds <id>` shows one.
 
@@ -565,28 +402,30 @@ Found a bug? Post it in the Discord with your Discipline, the key you pressed an
 ---
 
 **Mining** (pickaxe)
-**XP:** stone, deepslate and netherrack 1, coal ore 5, copper, nether quartz and amethyst clusters 6, iron, nether gold and obsidian 8, redstone 10, lapis 12, gold 14, diamond and emerald 30, ancient debris 40 (deepslate ores 1 or 2 more; cobblestone 0). In every survival world, the Nether's ores too.
-**Knack: Deep Pockets:** ores drop an extra set, 2% a level (100% at 50). Ores only: stone drops once.
-**Ore Sense (10, 25, 40): the Prospector's Fork.** Craft it from two iron ingots side by side over a stick (20 rings). With an ore's metal in the off hand (iron, copper, gold or a nugget, coal, redstone, lapis, diamond, emerald, an amethyst shard, quartz, netherite scrap) left-click stone, deepslate, netherrack, basalt or end stone: three sonar waves sweep out 8, 12, then 16 m and that ore flashes through the stone as each passes: 3 s, 180 s cooldown at 10; 6 s, 120 s at 50. A pickaxe alone shows nothing.
-**Fuel Efficiency (15):** furnaces and blast furnaces you placed burn fuel twice as long while you are online.
-**Breaker Charges (20, 30, 40, 50):** sneak + right-click a TNT block within 20 m holding a pickaxe: it goes off at once. Ores in the blast drop as your pickaxe would mine them and pay Mining XP, with a 35/45/55/70% chance of one more set; the blast harms you 0/25/50/100% less. Only where TNT may go off: the Quarry, nowhere else.
-**Second Smelt (30):** your furnaces sometimes smelt a raw metal or ore twice (30% at 30, 50% at 50) when the output slot has room.
+**XP:** stone, deepslate and netherrack 1, coal ore 5, copper, nether quartz and amethyst clusters 6, iron, nether gold and obsidian 8, redstone 10, lapis 12, gold 14, diamond and emerald 30, ancient debris 40 (deepslate ores 1 or 2 more; cobblestone 0).
+**Knack: Deep Pockets:** ores drop an extra set, 2% a level (100% at 50); stone drops once.
+**Ore Sense (10, 25, 40): the Prospector's Fork** (two iron ingots side by side over a stick; 20 rings). With an ore's metal or gem in the off hand (iron, copper, gold or a nugget, coal, redstone, lapis, diamond, emerald, amethyst, quartz, netherite scrap) left-click stone, deepslate, netherrack, basalt or end stone: three waves sweep out to 16 m and that ore flashes through the stone: 3 s, 180 s cooldown at 10; 6 s, 120 s at 50.
+**Fuel Efficiency (15):** furnaces you placed burn fuel twice as long while you are online.
+**Breaker Charges (20, 30, 40, 50):** sneak + right-click TNT within 20 m with a pickaxe to set it off. Its ores drop as your pickaxe would mine them and pay XP, with a 35/45/55/70% chance of one more set; it harms you 0/25/50/100% less. Only in the Quarry, where TNT goes off.
+**Second Smelt (30):** your furnaces sometimes smelt a raw metal or ore twice (30% at 30, 50% at 50).
 **Mother Lode (40):** ores sometimes drop three times (40% at 40, 50% at 50).
 **Prime: Surge:** right-click the pickaxe, then break a block: Haste I for 10 s; Haste II for 15 s from 10; Haste III for 20 s from 20, 30 s from 30.
-**Top rank (50):** every double drop is a triple while Surge runs.
-**Finds:** none; ores and ingots sell on the Smith's Materials page.
+**Top rank (50):** in Surge every double drop is a triple.
+**From 51:** Quick Pick, +1% dig speed a level (+50% at 100). 60: Mother Lode II, triples 0.5% likelier a level (75% at 100). 70: the fork's ping reaches 24 m. 80: Deep Strike, deepslate and ores dig like stone. 90: Surge lasts 45 s. 100: in Surge, ores drop four times half the time.
+**Finds:** none; the Smith buys ores and ingots.
 
 ---
 
-**Excavating** (shovel)
-**XP:** dirt, grass, sand and snow blocks 1, gravel, soul sand and soul soil 2, clay 4, plus each find's own XP. In every survival world (soul sand in the Nether).
+**Excavation** (shovel)
+**XP:** dirt, grass, sand and snow blocks 1, gravel, soul sand and soul soil 2, clay 4, plus each find's own XP.
 **Knack: Steady Hands:** sand, gravel, clay, soul sand and soul soil drop an extra set, 2% a level (100% at 50); from 40 a triple instead (40% at 40, 50% at 50). Dirt drops once.
-**Unearthing (5, 15, 25, 35, 50):** digging turns up finds with the block, each paying Excavating XP. 5: bone, string, Lore Scraps. 15: Old Coins, gunpowder, slime balls. 25: Relic Shards (gravel, sand, clay, soul sand), name tags, and rarely a Quarry Ticket (dirt, gravel, sand, clay; never in the Quarry itself). 35: glowstone dust (soul sand and soil), bottles o' enchanting, more Lore Scraps from sand. 50: music discs (13, cat) and Relic Shards from dirt too. Never a gem.
-**Burrow Sense:** removed on 2026-10-22 (Bibidi's call); level 20 unlocks nothing new and a shovel frames nothing.
+**Unearthing (5, 15, 25, 35, 50):** digging turns up finds with the block, each paying Excavation XP. 5: bone, string, Lore Scraps. 15: Old Coins, gunpowder, slime balls. 25: Relic Shards (gravel, sand, clay, soul sand), name tags, and rarely a Quarry Ticket (dirt, gravel, sand, clay; never in the Quarry itself). 35: glowstone dust (soul sand and soil), bottles o' enchanting, more Lore Scraps from sand. 50: music discs (13, cat) and Relic Shards from dirt too. Never a gem.
+**Burrow Sense:** removed on 2026-10-22; level 20 unlocks nothing new.
 **Archaeologist (40, 50):** each find also gives 2 vanilla XP, 4 from 50.
 **Prime: Wide Spade:** right-click the shovel, then dig: each block breaks the 3x3 face around it (stone stays) for 8 s; 12 s from 10; 2 deep for 15 s from 20; 3 deep for 20 s from 30.
-**Top rank (50):** three finds rolls per block and 3x XP while it runs (at the cap that XP reaches your party share).
-**Finds:** Lore Scrap ¥1,200, Relic Shard ¥2,400, Old Coin ¥4,000 each: the Chronicler buys them ("Sell your finds" at his stall takes every one in your bag, and he has a word about the first of each kind). Finds cannot be crafted or smelted. A Quarry Ticket is no Yen good: it is an hour in the Quarry.
+**Top rank (50):** three finds rolls per block and 3x XP while it runs.
+**From 51:** Quick Spade, +1% dig speed a level (+50% at 100). 60: Unearthing's second treasure tier, Relic Shards and Old Coins more often. 70: Wide Dig, a 3x3 face without the Prime, 1 durability a block, never a placed block (sneak for one). 80: Archaeologist II, 8 vanilla XP a find. 90: Sifter, suspicious sand and gravel broken with a shovel always give their item. 100: five finds rolls per block in Wide Spade.
+**Finds:** Lore Scrap ¥1,200, Relic Shard ¥2,400, Old Coin ¥4,000 each: the Chronicler buys them ("Sell your finds" at his stall takes every one in your bag). Finds cannot be crafted or smelted. A Quarry Ticket is no Yen good: it is an hour in the Quarry.
 
 ---
 
@@ -599,52 +438,56 @@ Found a bug? Post it in the Discord with your Discipline, the key you pressed an
 **Lumber Yard (30):** Timber's felled logs, their extra sets and the sapling go straight into your bag (never hotbar slot 1; what does not fit drops at your feet).
 **Prime: Timber:** right-click the axe, then chop: every cut fells its whole tree (the same wood, up to 256 logs within 12 blocks) for 10 s; 20 s from 10; 30 s from 20; 45 s from 30. Each felled log costs the axe 1 durability.
 **Top rank (50):** every felled log drops three times while Timber runs.
+**From 51:** Heartwood II, triples 0.5% likelier a level (75% at 100). 60: Clear Cut brings down the whole canopy (up to 256 leaves). 70: Felling, chop the base of a tree to fell it without the Prime, every 20 s (sneak to chop one log). 80: Seedfall II, the sapling plants itself where the tree stood. 90: Timber leaves no cooldown when every tree it felled had under 20 logs. 100: in Timber a cut fells the whole grove (every tree touching, any wood). Felling, Timber and the grove never take a placed log or pass a placed leaf.
 **Finds:** none; its goods are logs, saplings and apples.
 
 ---
 
 **Farming** (any tool; a hoe for Replant and Green Thumb)
-**XP:** ripe crops only: wheat, carrots, potatoes, beetroots and cocoa 3, nether wart 4, melons, pumpkins and other crops 2, a berry bush harvest 1; sugar cane, cactus, bamboo and kelp 1 a block; plus Hedge Finds' own XP. In every survival world (nether wart in the Nether). A green crop pays nothing.
-**Knack: Verdant:** ripe crops (field crops, cocoa, nether wart, melons, pumpkins, berry bushes) drop an extra set, 2% a level (100% at 50). No triple.
-**Crop Sense (2, 12, 24; the Sense):** ripe crops within 8 m get a green frame; from 12 every crop shows its growth, red to green, within 10 m; from 24 within 16 m. Hold a hoe (either hand) to see the frames; cocoa pods are framed too.
-**Replant (10, 25, 40):** a ripe crop broken with a hoe replants itself from a seed in your bag, 2% a level (20% at 10, 100% at 50), sprouting at stage 0, at 1 from 25, at 2 from 40.
-**Farmer's Table (15, 30, 45):** farm foods (bread, carrots, potatoes, berries, melon, pie and more) restore 1, 2, then 3 more hunger.
+**XP:** ripe crops only: wheat, carrots, potatoes, beetroots and cocoa 3, nether wart 4, melons, pumpkins and other crops 2, a berry bush harvest 1; sugar cane, cactus, bamboo and kelp 1 a block; plus Hedge Finds' own XP.
+**Knack: Verdant:** ripe crops (field crops, cocoa, nether wart, melons, pumpkins, berry bushes) drop an extra set, 2% a level (100% at 50).
+**Crop Sense (2, 12, 24; the Sense):** with a hoe in either hand, ripe crops within 8 m get a green frame; from 12 every crop shows its growth, red to green, within 10 m; from 24 within 16 m. Cocoa pods too.
+**Replant (10, 25, 40):** a ripe crop broken with a hoe replants itself from a seed in your bag, 2% a level (100% at 50), sprouting at stage 0, 1 from 25, 2 from 40.
+**Farmer's Table (15, 30, 45):** farm foods (bread, carrots, berries, pie...) restore 1, 2, then 3 more hunger.
 **Hedge Finds (30):** flowers, bushes and grass broken with anything sometimes give seeds, apples and Pressed Flowers.
-**Greenhouse (40):** while Green Thumb runs, right-click with wheat seeds: cobblestone and stone bricks turn mossy, dirt turns to grass (one seed each).
-**Prime: Green Thumb:** right-click the hoe, then harvest a ripe crop with it: each harvest drops 1 extra set and replants for free, for 10 s; 15 s from 10; 2 extra sets for 20 s from 20; 3 for 30 s from 30.
+**Greenhouse (40):** in Green Thumb, right-click with wheat seeds: cobblestone and stone bricks turn mossy, dirt turns to grass (a seed each).
+**Prime: Green Thumb:** right-click the hoe, then harvest a ripe crop: each harvest drops 1 extra set and replants free, for 10 s; 15 s from 10; 2 extra sets for 20 s from 20; 3 for 30 s from 30.
 **Top rank (50):** its replants sprout one stage further grown (stage 3).
+**From 51:** Verdant II, ripe crops triple 1% of the time a level (50% at 100). 60: every ripe crop replants itself, any tool, no seed. 70: Crop Sense covers 32 m. 80: Greenhouse II, your bone meal grows two stages more. 90: Farmer's Table II, farm foods give 4 saturation too. 100: in Green Thumb a harvest takes in the ripe 5x5 around it, each replanted a stage grown.
 **Finds:** Pressed Flower, ¥2,000: the Chronicler buys them.
 
 ---
 
 **Fishing** (rod)
-**XP:** cod 5, salmon 6, pufferfish and tropical fish 8, any other catch 4; a treasure pays its rarity's XP instead (20, 40, 80, 150, 300, 600). In every survival world.
+**XP:** cod 5, salmon 6, pufferfish and tropical fish 8, any other catch 4; a treasure pays its rarity's XP instead (20, 40, 80, 150, 300, 600).
 **Knack: Angler:** bites come 0.6% sooner a level (30% at 50).
 **Treasure Lines (5, 15, 25, 35, 50):** some catches come up as treasure, about 1 in 14 at 5 and 1 in 8 at 50. Common: leather, copper, lapis, Sea Glass. Uncommon: stone and gold tools, gold. Rare: iron tools, bows, name tags, Tide Pearls. From 15 epic iron armour and saddles, from 25 legendary diamond tools, enchanted books and netherite scrap, from 35 mythic netherite tools. Vanilla's junk comes up as cod.
-**Hooked (15, 30, 45):** reel in a mob you hooked: a 25/40/60% chance to shake a drop off it (leather, wool, gunpowder, pearls...) for 6 XP, and every reel-in tugs it a quarter of its health (at most 10). Spawner and egg mobs: nothing.
+**Hooked (15, 30, 45):** reel in a hooked mob: a 25/40/60% chance to shake a drop off it (leather, wool, pearls...) for 6 XP; every reel-in tugs it a quarter of its health (at most 10). Spawner and egg mobs: nothing.
 **Ice Fishing (20):** a cast onto ice over water opens a 3x3 hole.
 **Fisher's Table (25, 45):** fish restore 1, then 2 more hunger.
-**Deep Sense (35; the Sense):** with a rod in hand, treasure hotspots within 16 m shimmer on the water. A catch within 3 blocks of one rolls treasure at +50% odds and spends it for you until the hour turns.
+**Deep Sense (35; the Sense):** with a rod in hand, treasure hotspots within 16 m shimmer on the water. A catch within 3 blocks rolls treasure at +50% odds and spends it for the hour.
 **Enchanted Lines (40):** treasure gear comes enchanted half the time; enchanted books always carry one. Never a curse.
-**Prime: Lucky Cast:** sneak + right-click the rod, then cast: bites 2x sooner for 20 s; 30 s from 10; 3x for 40 s from 20; 4x for 60 s from 30.
+**Prime: Lucky Cast:** sneak + right-click the rod, then cast: bites 2x sooner for 20 s; 30 s from 10; 3x, 40 s from 20; 4x, 60 s from 30.
 **Top rank (50):** the next 3 catches are sure treasure.
+**From 51:** Angler II, bites 0.4% sooner again a level (half the wait at 100). 60: Treasure Lines' sixth tier, better odds. 70: Deep Sense shows you ocean hotspots of your own. 80: Double Hook, a fish comes up twice 20% of the time. 90: enchanted treasure gear carries one more enchantment. 100: in Lucky Cast every catch is a treasure.
 **Finds:** Sea Glass ¥960, Tide Pearl ¥3,200: the Chronicler buys them.
 
 ---
 
 **Smithing** (Smithing Table, Grindstone, furnaces)
-**Shows:** while you look at a Smithing Table, a Grindstone, a furnace, a blast furnace or a smoker within reach, whatever you hold.
-**Repair:** right-click a Smithing Table holding a damaged tool, weapon or armour piece: one material from your bag (the anvil's: iron ingots, diamonds, planks, cobblestone, string for a bow...) restores a quarter of its durability; 1 XP per 10 points. With none: "An iron pickaxe needs iron ingots to repair." An undamaged item or an empty hand opens the vanilla table (netherite upgrades, trims).
-**Salvage:** right-click a Grindstone holding a survival item, then again within 5 s: it is destroyed and gives back its material (one at first). 5 to 80 XP by material and wear (none when new). An empty hand opens the vanilla grindstone.
+**Shows:** while you look at a Smithing Table, a Grindstone or a furnace.
+**Repair:** right-click a Smithing Table holding a damaged tool, weapon or armour piece: one material from your bag (the anvil's: iron ingots, diamonds, planks...) restores a quarter of its durability; 1 XP per 10 points. An undamaged item or an empty hand opens the vanilla table.
+**Salvage:** right-click a Grindstone holding a survival item, then again within 5 s: it is destroyed and gives back its material (one at first). 5 to 80 XP by material and wear (none when new).
 **Furnaces:** smelts you take out by hand from a furnace you placed: an iron or gold ingot 3, copper 2, glass and cooked food 1. Hoppers pay nothing.
-**Knack: Repair Mastery:** +4% durability per material a level (three times as much at 50).
+**Knack: Repair Mastery:** +4% durability per material a level (+200% at 50).
 **Super Repair (10):** 10% of repairs restore double (30% at 50).
-**Scrap Collector (15, 25, 35, 50):** a salvage returns 50/65/80/100% of the item's crafting cost, by the durability it has left.
-**Arcane Forging (20, 30, 40, 50):** below 20 each enchantment of a repaired item vanishes half the time; from 20 it stays 50/75/90% of the time, else loses a level; from 50 always. A risky repair asks for a second right-click.
+**Scrap Collector (15, 25, 35, 50):** a salvage returns 50/65/80/100% of the crafting cost, by the durability left.
+**Arcane Forging (20, 30, 40, 50):** below 20 each enchantment of a repaired item vanishes half the time; from 20 it stays 50/75/90% of the time, else loses a level; from 50 always. A risky repair asks for a second click.
 **Arcane Salvage (30, 40, 50):** a salvaged item's enchantments come off into books, 30/60/90% each.
 **Second Smelt (45):** your furnaces sometimes smelt twice.
 **Prime: Temper:** sneak + right-click the Smithing Table empty-handed: the next repair within 60 s is free, whole and keeps every enchantment. 300 s cooldown.
-**Breach gear** is the Outfitter's business: never repaired or salvaged here.
+**From 51:** Repair Mastery II, +2% durability per material a level. 60: no second clicks. 70: Scrap Collector returns 120%. 80: Second Smelt II, 0.1% likelier a level (30% at 100). 90: Masterwork, 10% of repairs add a level of Unbreaking. 100: Temper holds three free, whole repairs.
+**Breach gear** is never repaired or salvaged here.
 
 ---
 
@@ -652,44 +495,65 @@ Found a bug? Post it in the Discord with your Discipline, the key you pressed an
 **Shows:** while you look at a brewing stand within reach.
 **XP:** each stage brewed in a stand you placed: 2 a bottle for awkward, mundane or thick, 6 for an effect potion or a draught, 4 for extended, strong, splash or lingering. Someone else's stand pays neither of you, unless your town shares its stands: the mayor or an assistant types `/cf town stands shared` (`owner` undoes it).
 **Knack: Catalysis:** your stages brew 1.5% faster a level (a 20 s stage takes 5 s at 50).
-**Concoctions (10, 25, 40):** the Confluence draughts, one ingredient on an awkward potion in your own stand. 10: Draught of Vigour (a honey bottle: Haste II, 3 min) and Draught of Bulwark (an iron ingot: Absorption II, 2 min). 25: Draught of Stone Skin (an emerald: Resistance I, 3 min) and Draught of the Hearth (a cooked steak: Saturation, 1 min). 40: Draught of Tide's Grace (a nautilus shell: Dolphin's Grace and Water Breathing, 3 min). Gunpowder and dragon's breath make the splash and lingering forms. Before the rank: "Draught of Stone Skin needs Alchemy 25." Hoppers never feed a draught's ingredient.
+**Concoctions (10, 25, 40):** the Confluence draughts, one ingredient on an awkward potion in your own stand. 10: Draught of Vigour (a honey bottle: Haste II, 3 min) and Draught of Bulwark (an iron ingot: Absorption II, 2 min). 25: Draught of Stone Skin (an emerald: Resistance I, 3 min) and Draught of the Hearth (a cooked steak: Saturation, 1 min). 40: Draught of Tide's Grace (a nautilus shell: Dolphin's Grace and Water Breathing, 3 min). Gunpowder and dragon's breath make the splash and lingering forms. Hoppers never feed a draught's ingredient.
 **Steady Hand (20):** a stage sometimes leaves its ingredient in the stand (1% a level, 50% at 50).
 **Apothecary (45):** every potion you brew lasts 50% longer.
 **Prime: Catalyst:** sneak + right-click your own stand: its stage finishes at once, or the next one you start within 30 s. 120 s cooldown.
+**From 51:** Catalysis II, stages 0.2% faster again a level (3 s at 100). 60: Concoctions IV, Draught of Clear Sight (an amethyst shard: Night Vision, 5 min) and Draught of the Long Road (a copper ingot: Speed and Jump Boost, 3 min). 70: Steady Hand II, up to 75%. 80: Apothecary II, potions last twice as long. 90: Potent Brew, strong Swiftness and Leaping come a level higher. 100: for 60 s Catalyst finishes every stage in your stands at once.
 **Effects** never follow you into the hub or a Breach: they are cleared as you arrive.
 
 ---
 
-**Hunting** (sword, bow, crossbow, trident, mace)
-**Shows:** while you hold a weapon (an axe stays Lumberjack's on the bar, but its kills pay Hunting).
-**XP:** a mob you kill with a weapon (a melee hit, an arrow or a thrown trident) in survival mode: half its max health (a zombie, skeleton or creeper 10, an enderman 20, a ravager 50), a passive animal a quarter of that, at least 1. Mobs from spawners, spawn eggs or breeding, villagers and traders pay nothing and drop nothing extra. Hunting adds no damage of its own.
-**Knack: Trophies:** a kill sometimes drops a rare part (0.2% a level, 10% at 50): a zombie's, skeleton's or creeper's head, a wither skeleton skull, a drowned's trident, a strider's or ravager's saddle, a phantom's membrane.
+**Scavenger** (sword, bow, crossbow, trident, mace; shears from 70)
+**Was Hunting:** your Hunting level and XP moved here. **Shows:** with a weapon in hand (an axe shows Lumberjack, but its kills pay).
+**XP:** a mob you kill with a weapon (melee, an arrow or a thrown trident) in survival: half its max health (a zombie, skeleton or creeper 10, an enderman 20, a ravager 50), a passive animal a quarter of that, at least 1. Spawner, egg, bred and reinforcement mobs, villagers and traders pay nothing and drop nothing extra.
+**Knack: Trophies:** a kill sometimes drops a rare part (0.2% a level, 10% at 50): heads and skulls, a drowned's trident, a strider's or ravager's saddle, a phantom membrane.
 **Fletcher's Eye (10):** arrows that hit a mob sometimes come back to your bag (1.5% a level, 75% at 50).
-**Tracker (20):** a line right of the Hunting bar, "4 hostiles, north-east": how many hostiles are within 32 m and where most of them are.
-**Bounties (25):** the Town Warden posts three bounties a week (64 rotten flesh, 48 bones, 24 gunpowder), handed in for Yen at a fifth over the Market's price.
-**Beast Sense (35):** hostiles within 16 m show through walls as red boxes while a weapon is in hand (the Senses key hides them).
-**Big Game (45):** the Ender Dragon and the Wither leave each Hunter at 45 in the killer's party a trophy: a Dragon's Fang or a Wither's Rib.
+**Tracker (20):** a line by the bar, "4 hostiles, north-east": the hostiles within 32 m and where most are.
+**Bounties (25):** the Town Warden's three weekly bounties (64 rotten flesh, 48 bones, 24 gunpowder) pay Yen, a fifth over the Market's price.
+**Beast Sense (35):** with a weapon in hand, hostiles within 16 m show through walls as red boxes.
+**Big Game (45):** the Ender Dragon and the Wither leave each Scavenger at 45 in the killer's party a Dragon's Fang or a Wither's Rib.
 **Prime: Field Dressing:** sneak + right-click with your weapon: for 20 s every kill drops its loot twice. 180 s cooldown.
+**From 51:** Trophies II, rare parts 0.2% likelier a level (20% at 100). 60: Plunder, double loot (your level - 50)% of the time. 70: Shearing pays (a sheep 2, a mooshroom 3, a bogged 4, a wild snow golem 2) and Plunder doubles wool. 80: the Tracker reaches 64 m. 90: Treasure, 3% of kills find a Confluence treasure (finds, bottles o' enchanting, a name tag, a saddle, a golden apple). 100: in Field Dressing kills drop triple.
 **Deed:** Trophy Hunter, ten trophies.
 
 ---
 
-**Acrobatics** (falls; no tool, no bar)
-**XP:** a fall that hurts you in a survival world: 3 XP a block past the first three, after your roll. The first fall in a chunk each minute pays, up to 43 blocks; a fatal fall pays nothing. Water and slime blocks don't hurt; a bed, a hay bale or a honey block softens a fall, and like an ender pearl's landing pays nothing. Never in the Quarry or the hub.
+**Acrobatics** (sprints and falls; no tool, no bar)
+**XP:** 1 a 20 blocks you sprint on the ground (at most 32 blocks a minute in any one chunk, 480 in all). A fall that hurts you in a survival world: 3 XP a block past the first three, after your roll. The first fall in a chunk each minute pays, up to the height that would empty a full health pool (23 blocks at 10,000); a fatal fall pays nothing. Water and slime blocks don't hurt; a bed, a hay bale or a honey block softens a fall, and like an ender pearl's landing pays nothing. Never in the Quarry or the hub.
 **Knack: Roll:** a 1% chance a level (50% at 50) that a fall hurts half as much ("You roll."); land sneaking for twice the chance and a quarter of the damage ("A graceful roll.").
 **Soft Landing (15):** falls under 6 blocks never hurt.
 **Cat's Feet (30):** falls under 8 blocks never hurt.
 **Second Wind (50):** once a day, a fall that would kill you leaves you at 1 hp ("Second wind: you live.").
-**No Prime.** `/cf professions`, the Spell Book and the hub board show it.
+**Fleet Foot:** you sprint 0.4% faster a level, from level 1 (+40% at 100), on land.
+**Double Jump (25):** press jump in the air to jump once more, once until you land (not riding, gliding or swimming; not after a class's own air jump).
+**From 51:** 60: Soft Landing reaches 12 blocks. 70: Wall Kick, press jump in the air beside a wall to kick off it (a long fall still counts, less the kick's climb). 80: Second Wind twice a day. 90: Feather Fall, falls hurt half. 100: Featherweight, no fall can kill you.
+**No Prime.** `/cf jobs`, the Jobs book and the hub board show it.
+
+---
+
+**Swimming** (strokes; no tool, no bar)
+**XP:** 1 a block you swim (sprinting in the water) across still water or open sea: at most 48 blocks a minute in any one chunk, 360 in all. Flowing water, bubble columns, boats and bobbing in place pay nothing.
+**Knack: Strong Stroke:** you swim 0.5% faster a level (+50% at 100).
+**Deep Lungs (10, 30, 50, 60):** your breath lasts 1.5, 2, 3, then 4 times as long.
+**Steady Swim (20):** currents hardly slow you.
+**Tide Reader (40):** diving in from 2 blocks or more gives 5 s of Dolphin's Grace, every 60 s.
+**Diver's Eye (70):** clear sight under water.
+**Riptide Kick (80):** sneak while swimming to burst forward, every 10 s.
+**Pressure Proof (90):** you mine as fast under water as on land (as Aqua Affinity does; never faster).
+**Gills (100):** your breath never runs out.
+**No Prime.** Every perk works in the survival worlds only.
 
 ---
 
 **Unarmed** (an empty hand)
 **Shows:** while your main hand is empty and hit something in the last 10 s.
-**XP:** 1 a point of damage your fists deal to a mob in survival mode, and a quarter of its max health when it dies within 3 s of your last punch. Mobs from spawners, eggs or breeding, villagers and pets pay nothing.
+**XP:** 1 a point of damage your fists deal to a mob in survival game mode, and a quarter of its max health when it dies within 3 s of your last punch. Mobs from spawners, eggs or breeding, villagers and pets pay nothing.
 **Knack: Iron Arm:** your fists hit 1 harder every 6 levels (+8 at 48); a weak, spammed punch adds only part of it.
 **Disarm (15):** a punch sometimes knocks the weapon out of a zombie's, skeleton's, piglin's, pillager's or vindicator's hands, never a spawner's (0.5% a level): "Disarmed: the zombie drops its iron sword."
 **Arrow Deflect (25):** with an empty hand, arrows and tridents sometimes bounce off you (1% a level, 50% at 50): "Deflected."
 **Steady Stance (35):** knockback taken unarmed is halved.
 **Steel Arm (45):** Iron Arm +2 (+9 at 45, +10 from 48).
 **Prime: Berserk:** sneak + right-click a block or a mob with an empty hand (outside a fight, a free stair or slab in reach seats you instead): 10 s of punches 50% harder, and sand, gravel, dirt, grass, mud, clay, soul sand and snow break at a punch. 240 s cooldown.
+**From 51:** Iron Arm II: +1 fist damage every 10 levels past 50 (+5 at 100). 60: Slip, a wild mob's blow misses you (your level minus 50, halved, in percent: 25% at 100) while your hand is empty. 70: Berserk breaks stone too. 80: a deflected arrow flies back at its shooter. 90: Disarm puts the weapon in your bag. 100: Berserk lasts 20 s and your fists break ore at a pickaxe's speed, dropping what an iron pickaxe would.
+**The Brawler:** a Brawler's fists and Unarmed's fist bonus do not stack: the higher lands.
