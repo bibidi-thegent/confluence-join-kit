@@ -1,96 +1,102 @@
 # Joining the Confluence test server
 
-You need a paid Minecraft: Java Edition account, the exact game version below, Fabric, two
-mod jars, Tailscale, and a whitelist entry from Bibidi. Ten minutes the first time.
+You need a paid Minecraft: Java Edition account, Prism Launcher (free), and a whitelist entry from Bibidi. Ten
+minutes the first time; after that the launcher keeps your mods up to date by itself.
 
-**Download the kit:** https://github.com/bibidi-thegent/confluence-join-kit/releases/latest
-(the `confluence-<version>-mc26.2-mods.zip` file). Each server update is a new release there,
-announced in Discord; when the server tells you your mod is out of date, download the newest
-zip and replace the jars.
+**Server address:** `confluence.toolsbybibidi.com` (type it as it is, with no port).
+
+**Played here before?** The server moved off Tailscale. Delete your old server entry (the one with a `100.` address)
+from the Multiplayer list and add `confluence.toolsbybibidi.com` instead. You no longer need Tailscale; you may
+uninstall it.
+
+**Website:** https://confluence.toolsbybibidi.com/ (is the server up, who is online, the live boards, and every link
+below).
 
 **Player Guide:** https://github.com/bibidi-thegent/confluence-join-kit/blob/main/PLAYER-GUIDE.md (every class, profession and system; its top line says when it last changed).
 
-**Wiki:** https://bibidi-thegent.github.io/confluence-wiki/ (the Player Guide a page at a time,
-every command, the leaderboards and every update; easy to read on a phone).
+**Wiki:** https://confluence.toolsbybibidi.com/wiki/ (the Player Guide a page at a time, every command, the
+leaderboards and every update; easy to read on a phone).
 
 | What | Value |
 | --- | --- |
 | Minecraft | 26.2 (exactly; not 26.3) |
 | Mod loader | Fabric Loader 0.19.5 |
-| Mods | `fabric-api-0.161.0+26.2.jar` and `confluence-mod-0.1.0.jar` (both in the kit zip) |
-| Network | Tailscale (free), connected to Bibidi's shared machine |
-| Server address | Bibidi's Tailscale IP, port 25565 (he sends it to you) |
+| Mods | Fabric API and the Confluence mod (the launcher fetches both) |
+| Java | 25 (Prism Launcher downloads it for you) |
+| Server address | `confluence.toolsbybibidi.com` |
 
-The Confluence mod must match the server byte for byte. When Bibidi ships a new kit, replace
-your jar before joining; an old jar is refused at the handshake and you will see vanilla
-Minecraft with none of the abilities.
+The Confluence mod must match the server byte for byte. The Prism instance checks for a new one every time you start
+it, so you never copy jars by hand; an old jar is refused at the handshake and you see vanilla Minecraft with none of
+the abilities.
 
-## 1. Install the game files
+## 1. Install the game (Prism Launcher)
 
-1. Install Fabric once: run the installer from fabricmc.net, pick game version **26.2** and
-   loader **0.19.5**, Client, Install. It adds a profile named `fabric-loader-0.19.5-26.2` to
-   the official launcher.
-2. Unzip the kit. Open `%APPDATA%\.minecraft\mods` (paste that into the Explorer address bar;
-   make the folder if it is missing) and copy both jars from the zip's `mods` folder into it.
-   On an update, replace the old `confluence-mod-*.jar` with the new one; Fabric API only
-   changes when the game version does.
-3. In the official launcher, select the `fabric-loader-0.19.5-26.2` profile and play.
+1. Install Prism Launcher from prismlauncher.org and sign in with your Microsoft account (Accounts, Add Microsoft).
+2. Download the Confluence instance: https://confluence.toolsbybibidi.com/join/confluence-prism-instance.zip
+   (one small file; you only need it once).
+3. In Prism, click **Add Instance**, then **Import**, pick that zip and click OK. A new instance named
+   **Confluence** appears.
+4. Start it. The first time, a small window downloads the mods; Prism may also ask to download Java 25: say yes.
+   Every later start checks for a new Confluence mod and updates it in a few seconds before the game opens.
 
 The first launch should show in the log: `Loading Minecraft 26.2 with Fabric Loader 0.19.5`
 and a line `Confluence client ready`.
 
-## 2. Install Tailscale and accept the share
+## 2. Or install by hand (the manual kit)
 
-1. Install Tailscale from tailscale.com and sign in (a free personal account; any Google,
-   Microsoft, GitHub or Apple login works).
-2. Open the share link Bibidi sends you and accept it. His PC then appears in your Tailscale
-   machine list with an address like `100.x.y.z`.
-3. Keep Tailscale running while you play. It only carries traffic to his PC.
+Use this only if Prism Launcher does not work for you. You then replace the jar yourself after each update.
+
+1. Install Fabric once: run the installer from fabricmc.net, pick game version **26.2** and
+   loader **0.19.5**, Client, Install. It adds a profile named `fabric-loader-0.19.5-26.2` to
+   the official launcher.
+2. Download the kit: https://github.com/bibidi-thegent/confluence-join-kit/releases/latest (the
+   `confluence-<version>-mc26.2-mods.zip` file). Unzip it. Open `%APPDATA%\.minecraft\mods` (paste that into the
+   Explorer address bar; make the folder if it is missing) and copy both jars from the zip's `mods` folder into it.
+   On an update, replace the old `confluence-mod-*.jar` with the new one; Fabric API only
+   changes when the game version does.
+3. In the official launcher, select the `fabric-loader-0.19.5-26.2` profile and play.
+
+Each server update is a new kit there, announced in Discord; when the server tells you your mod is out of date,
+download the newest zip and replace the jars.
 
 ## 3. Join
 
 1. Type your exact Minecraft name, and nothing else, in **#whitelist-requests** on the Discord server:
    the bot opens a private ticket for you, and you get a DM once the staff have whitelisted you.
-2. Start the Fabric profile, Multiplayer, Add Server, address `100.x.y.z` (the address from
-   step 2; the default port is fine), Join.
-3. You should land in the hub with the Confluence HUD: a nine-slot ability bar, your health and
-   resource, and a level tag. If you see the vanilla hotbar instead, your mod jar does not match
-   the server: get the latest kit.
+2. Start the game, Multiplayer, Add Server, address `confluence.toolsbybibidi.com` (no port), Join.
+3. You should land in the hub with the Confluence HUD: your health bar over the hotbar and, on your
+   first join, a welcome page. If the server says your mod or its data does not match, restart the
+   Prism instance (it updates itself), or get the latest kit.
 
 ## Controls you need on day one
 
 | Key | What |
 | --- | --- |
-| 1 2 3 4 | Core abilities |
-| Q | Talent: lights gold with a chime when its trigger is met (opens at Discipline level 10) |
-| E R | Utility abilities |
-| F | Signature |
-| G | Defensive |
-| Tab | Cycle target (closest to the crosshair first) |
-| Shift | Evade (dodge roll); C crouches in combat mode |
-| B | Switch between combat mode and survival mode |
-| K | Spell Book: every ability explained, swap your class with the Play button; the Mastery row under Q picks your level-20 Mastery; the last tab, Professions, shows each profession's Knack, ranks and Prime |
+| R | Combat mode on and off (held on in the hub, the Breaches and an incursion's ring) |
+| 1 2 3 4 5 | In combat mode: your class's five abilities on the bar (vanilla's hotbar keys out of it) |
+| 6 7 | In combat mode: your two consumables |
+| (inventory) | The Class slot beside your player model: click it for the Class screen (every ability explained, your bar and loadouts), or drop a class Sigil on it to change class |
+| K | Professions book: each profession's Knack, ranks and Prime with their numbers |
+| B | Build editor (with build tools) |
 | M | Map (party members are marked; a skull marks where your last survival death dropped your bag; right-click it to remove it, which asks first, or to set a waypoint on its spot). Right-click a spot to set a waypoint there (the server asks for its name); right-click its pennant (or its name) to guide to it, rename it, share it with your party or remove it. The guided one, else your death skull, gets an arrow with its distance right of the hotbar and a column of light at the spot |
 | I | Inventory: the Packs and Vault tabs on its top edge, the Sort button under it (click sorts the bag, never the hotbar; right-click changes the mode: Category, Block type, A-Z). A chest, barrel, shulker box, pack or vault window has Sort too (it sorts that container) and **Deposit** beside it: every bag stack whose item is already in the chest goes into it (never hotbar slot 1, your armour, the off-hand or Breach gear; off on the vault). A pack's window has the **Overflow** button, the hopper at the right end of the row under the pack's cells: switched on, what you pick up with a full bag flows into that pack. On a chest, barrel, shulker box, pack or vault window the **mouse wheel** over a stack moves one item at a time: wheel up into the container, wheel down into your bag (hover your own stack and wheel down to pull a matching one out; never hotbar slot 1; the vault takes Breach gear only; a bundle keeps its wheel) |
 | V | Town edit mode (mayors only) |
-| (unbound) | Toggle meter: the damage meter shows by itself in a party during a Breach or Manor run; bind a key in Options > Controls > Confluence combat to show it solo or hide it |
+| (unbound) | Toggle meter: the damage meter shows by itself in a party during a Breach or Manor run; bind a key in Options > Controls to show it solo or hide it |
 
-**Survival HUD.** In survival mode (B) in the survival worlds your Core level and Discipline tag step aside, and so do
-the resource bar and the Evade squares (no Evade or casts there). Hold a pickaxe, shovel, axe, hoe, rod or weapon (a sword,
+**Survival HUD.** In the survival worlds, hold a pickaxe, shovel, axe, hoe, rod or weapon (a sword,
 a bow, a crossbow, a trident, a mace: Hunting), look at a Smithing Table, Grindstone, furnace (Smithing) or brewing stand
 (Alchemy) within reach, or punch something with an empty hand (Unarmed, for 10 s), and the bar under your health shows that
 profession alone: its name and level on the left, its XP on the right, filling in its colour; right of the bars its skill
 beside a ring that refills as the cooldown runs: its name, and under it the seconds left, "Ready: right-click" ("Ready:
 sneak + right-click" for the rod and the newer professions), "Primed" or "Active". From Hunting 20 a line under Hunting's bar
 counts the hostiles near you ("4 hostiles, north-east"). Hold anything else (a block, nothing) and that bar stays empty.
-Combat mode looks as before.
 
 **Professions.** Ten professions level from 1 to 50 in the survival world, the frontier and their Nethers and Ends, and
 the Quarry (never in the hub or a Breach): Mining, Excavating, Lumberjack, Farming and Fishing by gathering, Smithing
 (repairs at a Smithing Table, salvage at a Grindstone, your furnaces), Alchemy (brewing in your own stands), Hunting (kills
 with a weapon), Acrobatics (falls that hurt; none in the Quarry) and Unarmed (your fists). Each has a Knack that grows with
 every level, ranks that open at their levels ("Rank 1 unlocked: Crop Sense") and, Acrobatics aside, its Prime (right-click
-the tool; a sneaking right-click for the newer five). Press K and open the Professions tab for every number;
+the tool; a sneaking right-click for the newer five). Press K for every number;
 `/cf professions` lists the levels; the Player Guide has a post for each.
 Blocks a player placed, generator stone and an over-fished spot pay nothing, so gather from the world. In a party, the
 profession XP is shared with the members within 50 blocks (each gets 1.5 x the XP / the sharers); the leader turns it off
@@ -107,12 +113,11 @@ come up as tools, armour, books and finds the Chronicler buys, from Fishing 5), 
 off it), Ice Fishing, Enchanted Lines and Deep Sense (treasure hotspots shimmer on the water while you hold a rod, from
 Fishing 35; the same Senses key).
 
-Chat commands worth knowing: `/cf kit` opens the class picker, `/cf loadout` picks your abilities
-from the pools, `/cf party invite <name>` and `/cf party accept` form a party, `/cf hub` returns
+Chat commands worth knowing: `/cf class` lists your classes and `/cf class <class>` changes class
+(`/cf class sigils` hands you the Sigils), `/cf loadout` swaps loadouts, `/cf party invite <name>` and `/cf party accept` form a party, `/cf hub` returns
 to the hub, and `/cf` alone lists every command by group (`/cf help town` shows one group).
-Combat mode in the wilds (the survival world, its Nether and End) needs the **Wilds Pass**: kill the Ender Dragon
-(everyone at the kill gets a Dragon Egg, party members in the End too) and trade the egg to the Town Warden; until then B
-keeps you in survival mode out there (the hub, the arena and the Breaches stay combat), and `/cf wilds` shows your pass.
+The **Wilds Pass** opens the hub's End gate and teleports into the End: kill the Ender Dragon (everyone at the kill
+gets a Dragon Egg, party members in the End too) and trade the egg to the Town Warden; `/cf wilds` shows your pass.
 `/cf lock` then a right-click locks a chest, door or trapdoor to you (`/cf lock add <name>` shares
 it; `/cf lock persist` keeps locking whatever you right-click until you type it again). A locked
 wooden or copper door shuts itself 3 s after you open it, and a locked double door swings as one.
@@ -122,8 +127,7 @@ A sign with `[lift]` on its second line is a lift: put one on each floor straigh
 other, left-click a lift sign to ride up and right-click to ride down (sneak to break the sign).
 Dying in the survival world drops your bag where you died (your hotbar slot 1, worn armour,
 off-hand, shulker boxes and Breach gear stay) and resets your XP levels; the map's skull shows the spot until you walk
-back to it or remove it on the map. A red skull beside your target's name means a ready key would kill it now: that
-key's cap is outlined in red. Heals float as green numbers over the player they land on and your log names both sides
+back to it or remove it on the map. Heals float as green numbers over the player they land on and your log names both sides
 ("You healed Bob 570"); a heal past full leaves a small shield. When a run ends a breakdown of everyone's damage and
 healing opens (Esc closes it) and goes to chat; `/cf meter` shows it again.
 
@@ -165,9 +169,11 @@ Training where they leave the central island. The dais's key cards and the Calen
 ## If it does not work
 
 - **"Data mismatch" or vanilla hotbar after joining**: your Confluence jar is older or newer
-  than the server's. Replace it with the one from the latest kit and restart the game.
-- **Cannot connect / timed out**: check Tailscale is connected on both ends and that you accepted
-  the share; ask Bibidi whether the server is up.
+  than the server's. Close the game and start the Prism instance again so it updates; with the manual kit, replace
+  the jar with the one from the latest kit and restart the game.
+- **Cannot connect / timed out**: check https://confluence.toolsbybibidi.com/ to see whether the server is up, and
+  that you typed `confluence.toolsbybibidi.com` exactly, with no port (an old Tailscale entry no longer works:
+  delete it); then ask in the Discord.
 - **"You are not white-listed"**: Bibidi has not added your name yet.
 - **Wrong Minecraft version** in the launcher: the server is pinned to 26.2; the launcher's
-  "latest release" is newer and will not connect.
+  "latest release" is newer and will not connect. The Prism instance is already set to 26.2.
