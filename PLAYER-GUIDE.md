@@ -399,14 +399,9 @@ Found a bug? Post it in the Discord with your class, the key you pressed and wha
 
 **The Wayfarers' Green** is a village of travellers, with 21 things to find.
 **The Other Green,** its Breach, is the same village at night with nobody home. About as hard as Breach I, III and V; free, 50 and 200 Breach Tokens.
-**Its lanterns:** while one is out, the enemies there take less harm and mend. Stand within two blocks of it for a moment and it burns again, even while you are hit. The last one in there puts them out himself: interrupt him.
-**Its relic:** the Reeve's Tally.
 
 **Lowtide** lies under the sea: glass domes full of air, set in a living reef, with 18 things to find. In it and in the water round it you breathe, see clearly and swim fast without a potion; it ends where the place ends. Doors there keep the water out, open or shut, and the fast way down does not burn. Some of what there is to find you have to swim to.
 **The Drowned Light,** its Breach, is a lighthouse hung upside down under the sea. About as hard as Breach II, IV and V; 20, 100 and 200 Breach Tokens.
-**Its lamp** goes round in every fight. The light hurts, and for a few seconds it makes your hits weaker; at levels 2 and 3 it makes every enemy there tougher against your whole party. No light ever falls on the dark paving behind the piers.
-**Shells:** the light opens them. A shut one takes half of every hit; lead its owner into the light, and it stays open for six seconds. The Keeper Below has one too. Interrupt him when he trims the wick, or the lamp goes dark and nothing opens him.
-**Its relic:** the Keeper's Wick.
 
 ---
 
