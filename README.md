@@ -73,7 +73,7 @@ download the newest zip and replace the jars.
 | Key | What |
 | --- | --- |
 | (weapon in hand) | Your class: a rod Mage, sword Rogue (with a shield Guardian), bow Ranger, axe Warrior, shovel Summoner, spear Tamer, empty hand Brawler, trident Djin, mace Paladin, hoe Druid |
-| R | Battle mode on and off (held on in the hub, the Breaches and an incursion's ring) |
+| R | Battle mode on and off (held on in the Breaches and an incursion's ring; your own choice everywhere else, the hub too) |
 | 1 2 3 4 5 | In battle mode with a class weapon: its five abilities on the bar (vanilla's hotbar keys otherwise) |
 | 6 7 8 | In battle mode with a class weapon: eat, drink or throw that hotbar slot's item, the weapon staying in hand |
 | Left / right click | In battle mode with a class weapon: hold left-click and the weapon attacks on its own rhythm (a bolt, a slash, a shot...); right-click is its heavy strike, on a cooldown shown in the sixth cell right of the bar (the Guardian blocks on right-click; holding the sneak key + left-click is its heavy). Right-click still opens doors and chests, talks to NPCs and mounts, and fires a firework while gliding; left-click at a cow, a sheep or another farm animal is still a plain swing |
@@ -133,8 +133,8 @@ back to it or remove it on the map. Heals float as green numbers over the player
 ("You healed Bob 570"); a heal past full leaves a small shield. When a run ends a breakdown of everyone's damage and
 healing opens (Esc closes it) and goes to chat; `/cf meter` shows it again.
 
-**The raid.** Threshold Manor is entered at the **Raid Gate**: walk out along the plaza's east arm to the
-terrace and step through the dark oak gate (its floating name reads "Raid Gate", "Threshold Manor"); its menu lists the two manor
+**The raid.** Threshold Manor is entered at the **Raid Gate**: go east from the
+plaza down into the Breachward, then down the stair on its south side to the broken house front, and step through; its menu lists the two manor
 tiers (the Breach Vendor still sells every tier). The Rehearsal is free and takes anyone, alone or in a party,
 to learn the fights; the Soiree is the raid proper (a party of two or more, Core Level 15 and a Warden's Breach
 clear). Soiree loot is locked out per boss room each week: once you have been there for a boss room's clear,
@@ -142,31 +142,31 @@ you can still help friends through it (kill XP and tokens as usual) but its ches
 wait for Monday's reset. `/cf raid lockouts` shows yours. If your connection drops during a run you have 5
 minutes to log back in: you come back in the same room with your loot and stats, not in the hub.
 
-**The Quarry.** A Peaceful world for digging in bulk through the sandstone Quarry Gate beside the Raid Gate's terrace,
-north of the plaza's east arm: one Quarry Ticket (Breach and Manor chests, Excavating, or ¥400 at the Town Warden) buys an hour, nothing hurts
+**The Quarry.** A Peaceful world for digging in bulk through the sandstone Quarry Gate, east of the
+Wardens' Court at the top of the Seam Stair (north of the plaza): one Quarry Ticket (Breach and Manor chests, Excavating, or ¥400 at the Town Warden) buys an hour, nothing hurts
 you there, TNT works, and it is wiped every Sunday at 04:00 back to the same map (`/cf quarry` shows your tickets and
 time). You arrive on the Quarry hub, a sky platform with fourteen portals: pick the biome you came to dig (Desert,
 Badlands, Forest, Taiga, Jungle, Swamp, Mountains, Ocean, Savanna, Snowy, Cherry, Dark Forest, Mushroom, Lush Caves) and
 the frame on its pad brings you back.
 
-**The hub gates.** By the World Gate: the Nether Gate (one Ghast Tear to the Town Warden) and the End Gate
+**The hub gates.** At the Wardens' Court, north of the plaza: the Nether Gate (one Ghast Tear to the Town Warden) and the End Gate
 (Wilds Pass holders and their party), `/cf gates`.
 
-**Echoes.** Once a day step onto the Calendar's amethyst sill east of the plaza for an Echo; the Chronicler beside the
-Calendar trades them for prizes, and Sunday at 20:00 a raffle draws from the week's Echoes (`/cf echoes`).
+**Echoes.** Once a day step onto the Calendar's amethyst sill in the arcade on the plaza's north edge for an Echo; the
+Chronicler beside it trades them for prizes, and Sunday at 20:00 a raffle draws from the week's Echoes (`/cf echoes`).
 
-**Deeds.** Achievements in the Confluence Deeds tab of the Advancements screen (L), with toasts, Deed Points on the hub's
-board and three titles to earn (`/cf deeds`).
+**Deeds.** Achievements in the Confluence Deeds tab of the Advancements screen (L), with toasts, Deed Points on the plaza's
+ring of champions and three titles to earn (`/cf deeds`).
 
 **Packs.** A shulker box equipped as a pack takes the overflow of a full bag once you switch it on: the Overflow button (the
 hopper at the right end of the row under the pack's cells) or `/cf pack overflow <1|2|3> on|off`; `/cf pack` lists your packs and their switch. A
 stack of the same item in a pack fills first, then that pack's empty cells, then the other packs in order; shulker boxes
 and Breach gear never flow, and packs are put away in the Breaches.
 
-**Hub signs.** Floating names hang just under each gate's arch, saying what its sign used to say (the World, Quarry,
-Nether, End and Raid gates have no signs now), over the Records (a sunken records catalog under it, its lectern's book
-listing every board's top ten), and over the bridges to the Market, the Breaches, the Town Portals, the Arena and Combat
-Training where they leave the central island. The dais's key cards and the Calendar's sign still stand.
+**The hub city.** You arrive at the Seam's Mouth, facing the Seam Plaza. South-west is the Exchange (the Bank, the Market
+Hall, the Post Office); west the Wayfarers' Rise (the World Gate, the town portals, the Town Warden); east the Breachward
+(the Breaches, the Outfitter, the Quartermaster, the Curator, the Drill Yard, the Raid Gate); north the Wardens' Roads (the
+End, Nether and Quarry Gates). Statues of each board's #1 ring the plaza. Floating names and the map (M) mark every place.
 
 ## If it does not work
 
