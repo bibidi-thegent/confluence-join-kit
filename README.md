@@ -72,18 +72,23 @@ download the newest zip and replace the jars.
 
 | Key | What |
 | --- | --- |
-| (weapon in hand) | Your class: a rod Mage, sword Rogue (with a shield Guardian), bow Ranger, axe Warrior, shovel Summoner, spear Tamer, empty hand Brawler, trident Djin, mace Paladin, hoe Druid |
+| Mouse wheel | In battle mode: along your weapon bar, left of the hotbar. Rest on a weapon for a moment and you are that class, in that class's gear: rod Mage, sword Rogue (with a shield Guardian), bow or crossbow Ranger, axe Warrior, shovel Summoner, spear Tamer, hand wraps Brawler, trident Djin, mace Paladin, hoe Druid. Your hotbar stays where it is. Out of battle mode the wheel and everything in your hand are plain Minecraft |
 | R | Battle mode on and off (held on in the Breaches and an incursion's ring; your own choice everywhere else, the hub too) |
-| 1 2 3 4 5 | In battle mode with a class weapon: its five abilities on the bar (vanilla's hotbar keys otherwise) |
-| 6 7 8 | In battle mode with a class weapon: eat, drink or throw that hotbar slot's item, the weapon staying in hand |
-| Left / right click | In battle mode with a class weapon: hold left-click and the weapon attacks on its own rhythm (a bolt, a slash, a shot...); right-click is its heavy strike, on a cooldown shown in the sixth cell right of the bar (the Guardian blocks on right-click; holding the sneak key + left-click is its heavy). Right-click still opens doors and chests, talks to NPCs and mounts, and fires a firework while gliding; left-click at a cow, a sheep or another farm animal is still a plain swing |
-| J | The Class screen: every ability explained, your bar, stats, upgrades and loadouts; Classes browses any class |
+| 1 2 3 4 5 | In battle mode: your class's five abilities on the bar (vanilla's hotbar keys otherwise) |
+| 6 7 8 | In battle mode: eat, drink or throw that hotbar slot's item, the weapon staying in hand |
+| 9 | In battle mode: the weapon before this one (a key of its own in Options > Controls, if you like) |
+| Left / right click | In battle mode: hold left-click and the weapon attacks on its own rhythm (a bolt, a slash, a shot...); right-click is its heavy strike, on a cooldown shown in the sixth cell right of the bar (the Guardian blocks on right-click; holding the sneak key + left-click is its heavy). Right-click still opens doors and chests, talks to NPCs and mounts, and fires a firework while gliding; left-click at a cow, a sheep or another farm animal is still a plain swing |
+| J | The Class screen, your eleven classes down the left. Gear: what each one wears and all you own, with Equip the best, Upgrade and Salvage (right-click locks a piece). Bar: every ability explained, your bar and loadouts. Stats and Upgrades: your points |
 | K | Professions book: each profession's Knack, ranks and Prime with their numbers |
 | B | Build editor (with build tools) |
 | M | Map (party members are marked; a skull marks where your last survival death dropped your bag; right-click it to remove it, which asks first, or to set a waypoint on its spot). Right-click a spot to set a waypoint there (the server asks for its name); right-click its pennant (or its name) to guide to it, rename it, share it with your party or remove it. The guided one, else your death skull, gets an arrow with its distance right of the hotbar and a column of light at the spot |
-| I | Inventory: the Packs and Vault tabs on its top edge, the Sort button under it (click sorts the bag, never the hotbar; right-click changes the mode: Category, Block type, A-Z). A chest, barrel, shulker box, pack or vault window has Sort too (it sorts that container) and **Deposit** beside it: every bag stack whose item is already in the chest goes into it (never hotbar slot 1, your armour, the off-hand or Breach gear; off on the vault). A pack's window has the **Overflow** button, the hopper at the right end of the row under the pack's cells: switched on, what you pick up with a full bag flows into that pack. On a chest, barrel, shulker box, pack or vault window the **mouse wheel** over a stack moves one item at a time: wheel up into the container, wheel down into your bag (hover your own stack and wheel down to pull a matching one out; never hotbar slot 1; the vault takes Breach gear only; a bundle keeps its wheel) |
+| I | Inventory: the Packs and Gear buttons on its top edge (Gear opens the Gear tab), the Sort button under it (click sorts the bag, never the hotbar; right-click changes the mode: Category, Block type, A-Z). A chest, barrel, shulker box or pack window has Sort too (it sorts that container) and **Deposit** beside it: every bag stack whose item is already in the chest goes into it (never hotbar slot 1, your armour or the off-hand). A pack's window has the **Overflow** button, the hopper at the right end of the row under the pack's cells: switched on, what you pick up with a full bag flows into that pack. On a chest, barrel, shulker box or pack window the **mouse wheel** over a stack moves one item at a time: wheel up into the container, wheel down into your bag (hover your own stack and wheel down to pull a matching one out; never hotbar slot 1; a bundle keeps its wheel) |
 | V | Town edit mode (mayors only) |
 | (unbound) | Toggle meter: the damage meter shows by itself in a party during a Breach or Manor run; bind a key in Options > Controls to show it solo or hide it |
+
+**Your gear** is in your armory, never in your bag: press J. Everybody starts with a plain weapon for each class, a shield
+for the Guardian and one plain set of armour. Fighting needs the newest mod; with an older one you can walk, build and
+trade, but not fight or enter a Breach.
 
 **Survival HUD.** In the survival worlds, hold a pickaxe, shovel, axe, hoe, rod or weapon (a sword,
 a bow, a crossbow, a trident, a mace: Hunting), look at a Smithing Table, Grindstone, furnace (Smithing) or brewing stand
@@ -115,7 +120,7 @@ come up as tools, armour, books and finds the Chronicler buys, from Fishing 5), 
 off it), Ice Fishing, Enchanted Lines and Deep Sense (treasure hotspots shimmer on the water while you hold a rod, from
 Fishing 35; the same Senses key).
 
-Chat commands worth knowing: `/cf class` shows the class in hand and every class's weapon and level, and opens the
+Chat commands worth knowing: `/cf class` shows your class and every class's weapon and level, and opens the
 Class screen, `/cf loadout` swaps loadouts, `/cf party invite <name>` and `/cf party accept` form a party, `/cf hub` returns
 to the hub, and `/cf` alone lists every command by group (`/cf help town` shows one group).
 The **Wilds Pass** opens the hub's End gate and teleports into the End: kill the Ender Dragon (everyone at the kill
@@ -128,7 +133,7 @@ to type it (a new title uses up the tag); sneak + right-click with one shows the
 A sign with `[lift]` on its second line is a lift: put one on each floor straight above each
 other, left-click a lift sign to ride up and right-click to ride down (sneak to break the sign).
 Dying in the survival world drops your bag where you died (your hotbar slot 1, worn armour,
-off-hand, shulker boxes and Breach gear stay) and resets your XP levels; the map's skull shows the spot until you walk
+off-hand and shulker boxes stay) and resets your XP levels; the map's skull shows the spot until you walk
 back to it or remove it on the map. Heals float as green numbers over the player they land on and your log names both sides
 ("You healed Bob 570"); a heal past full leaves a small shield. When a run ends a breakdown of everyone's damage and
 healing opens (Esc closes it) and goes to chat; `/cf meter` shows it again.
@@ -161,7 +166,7 @@ ring of champions and three titles to earn (`/cf deeds`).
 **Packs.** A shulker box equipped as a pack takes the overflow of a full bag once you switch it on: the Overflow button (the
 hopper at the right end of the row under the pack's cells) or `/cf pack overflow <1|2|3> on|off`; `/cf pack` lists your packs and their switch. A
 stack of the same item in a pack fills first, then that pack's empty cells, then the other packs in order; shulker boxes
-and Breach gear never flow, and packs are put away in the Breaches.
+never flow, and packs are put away in the Breaches.
 
 **The hub city.** You arrive at the Seam's Mouth, facing the Seam Plaza. South-west is the Exchange (the Bank, the Market
 Hall, the Post Office); west the Wayfarers' Rise (the World Gate, the town portals, the Town Warden); east the Breachward
