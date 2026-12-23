@@ -29,20 +29,29 @@ The Confluence mod must match the server byte for byte. The Prism instance check
 it, so you never copy jars by hand; an old jar is refused at the handshake and you see vanilla Minecraft with none of
 the abilities.
 
-## 1. Install the game (Prism Launcher)
+## 1. Get on the whitelist
 
-1. Install Prism Launcher from prismlauncher.org and sign in with your Microsoft account (Accounts, Add Microsoft).
-2. Download the Confluence instance: https://confluence.toolsbybibidi.com/join/confluence-prism-instance.zip
-   (one small file; you only need it once).
-3. In Prism, click **Add Instance**, then **Import**, pick that zip and click OK. A new instance named
-   **Confluence** appears.
-4. Start it. The first time, a small window downloads the mods; Prism may also ask to download Java 25: say yes.
-   Every later start checks for a new Confluence mod and updates it in a few seconds before the game opens.
+Do this first: the staff add you by hand, so you may have to wait a little. You can install the game meanwhile.
+
+1. Join the Discord server: the **Join the Discord** button at the top of https://confluence.toolsbybibidi.com/join/.
+2. Type your exact Minecraft name, and nothing else, in **#whitelist-requests**: the bot opens a private ticket for
+   you, and you get a DM once the staff have whitelisted you.
+
+## 2. Install the game (Prism Launcher)
+
+1. Install Prism Launcher from prismlauncher.org and open it. A short setup asks for your language and the look: just
+   click Next. Then click **Add Microsoft account** and sign in with your own account. (Skipped it? Click **Accounts**,
+   **Manage Accounts**, **Add Microsoft**.)
+2. Click **Add Instance**, then **Import** on the left. Paste this link into the field and click OK:
+   https://confluence.toolsbybibidi.com/join/Confluence.zip
+   (or download the file and pick it with **Browse**). An instance named **Confluence** appears. You only do this once.
+3. Select it and click **Launch**. The first start takes a few minutes: Prism downloads Java, the game and the mods by
+   itself. Every later start checks for a new Confluence mod and updates it in a few seconds before the game opens.
 
 The first launch should show in the log: `Loading Minecraft 26.2 with Fabric Loader 0.19.5`
 and a line `Confluence client ready`.
 
-## 2. Or install by hand (the manual kit)
+## 3. Or install by hand (the manual kit)
 
 Use this only if Prism Launcher does not work for you. You then replace the jar yourself after each update.
 
@@ -59,12 +68,10 @@ Use this only if Prism Launcher does not work for you. You then replace the jar 
 Each server update is a new kit there, announced in Discord; when the server tells you your mod is out of date,
 download the newest zip and replace the jars.
 
-## 3. Join
+## 4. Join
 
-1. Type your exact Minecraft name, and nothing else, in **#whitelist-requests** on the Discord server:
-   the bot opens a private ticket for you, and you get a DM once the staff have whitelisted you.
-2. Start the game, Multiplayer, Add Server, address `confluence.toolsbybibidi.com` (no port), Join.
-3. You should land in the hub with the Confluence HUD: your health bar over the hotbar and, on your
+1. Start the game, Multiplayer, Add Server, address `confluence.toolsbybibidi.com` (no port), Join.
+2. You should land in the hub with the Confluence HUD: your health bar over the hotbar and, on your
    first join, a welcome page. If the server says your mod or its data does not match, restart the
    Prism instance (it updates itself), or get the latest kit.
 
