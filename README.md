@@ -84,6 +84,7 @@ download the newest zip and replace the jars.
 | M | Map (party members are marked; a skull marks where your last survival death dropped your bag; right-click it to remove it, which asks first, or to set a waypoint on its spot). Right-click a spot to set a waypoint there (the server asks for its name); right-click its pennant (or its name) to guide to it, rename it, share it with your party or remove it. The guided one, else your death skull, gets an arrow with its distance right of the hotbar and a column of light at the spot |
 | I | Inventory: the Packs and Gear buttons on its top edge (Gear opens the Gear tab), the Sort button under it (click sorts the bag, never the hotbar; right-click changes the mode: Category, Block type, A-Z). A chest, barrel, shulker box or pack window has Sort too (it sorts that container) and **Deposit** beside it: every bag stack whose item is already in the chest goes into it (never hotbar slot 1, your armour or the off-hand). A pack's window has the **Overflow** button, the hopper at the right end of the row under the pack's cells: switched on, what you pick up with a full bag flows into that pack. On a chest, barrel, shulker box or pack window the **mouse wheel** over a stack moves one item at a time: wheel up into the container, wheel down into your bag (hover your own stack and wheel down to pull a matching one out; never hotbar slot 1; a bundle keeps its wheel) |
 | V | Town edit mode (mayors only) |
+| L | The quest log: the story, your contracts, the way to the next step, and switches for the quest list, the minimap and the target frame |
 | (unbound) | Toggle meter: the damage meter shows by itself in a party during a Breach or Manor run; bind a key in Options > Controls to show it solo or hide it |
 
 **Your gear** is in your armory, never in your bag: press J. Everybody starts with a plain weapon for each class, a shield
@@ -160,7 +161,7 @@ the frame on its pad brings you back.
 **Echoes.** Once a day step onto the Calendar's amethyst sill in the arcade on the plaza's north edge for an Echo; the
 Chronicler beside it trades them for prizes, and Sunday at 20:00 a raffle draws from the week's Echoes (`/cf echoes`).
 
-**Deeds.** Achievements in the Confluence Deeds tab of the Advancements screen (L), with toasts, Deed Points on the plaza's
+**Deeds.** Achievements, behind the Deeds button at the top of the quest log (L), with toasts, Deed Points on the plaza's
 ring of champions and three titles to earn (`/cf deeds`).
 
 **Packs.** A shulker box equipped as a pack takes the overflow of a full bag once you switch it on: the Overflow button (the
