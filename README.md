@@ -148,8 +148,8 @@ healing opens (Esc closes it) and goes to chat; `/cf meter` shows it again.
 
 **The raid.** Threshold Manor is entered at the **Raid Gate**: go east from the
 plaza down into the Breachward, then down the stair on its south side to the broken house front, and step through; its menu lists the two manor
-tiers (the Breach Vendor still sells every tier). The Rehearsal is free and takes anyone, alone or in a party,
-to learn the fights; the Soiree is the raid proper (a party of two or more, Core Level 15 and a Warden's Breach
+tiers (the Breach Vendor lists every tier). The Rehearsal takes anyone with a class at level 10, alone or in a party,
+to learn the fights; the Soiree is the raid proper (a party of two or more, a class at level 15 and a Warden's Breach
 clear). Soiree loot is locked out per boss room each week: once you have been there for a boss room's clear,
 you can still help friends through it (kill XP and tokens as usual) but its chest, Shards, relic and clear bonus
 wait for Monday's reset. `/cf raid lockouts` shows yours. If your connection drops during a run you have 5
