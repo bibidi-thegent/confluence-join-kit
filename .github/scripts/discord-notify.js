@@ -87,7 +87,7 @@ function releaseEmbed(release, repo) {
     }
     fields.push({ name: fields.length ? 'More downloads' : 'Downloads', value: chunk.trim() });
   } else {
-    fields.push({ name: 'Downloads', value: '_No files attached to this release._' });
+    fields.push({ name: 'Downloads', value: '_None: keep the kit you have._' });
   }
   const author = release.author || {};
   return {
@@ -273,7 +273,11 @@ async function postSummaryThread(message, release, summary) {
 }
 
 async function postRelease(release, repo) {
-  const header = `${MENTION ? MENTION + ' ' : ''}📦 **New ${escapeMd(repo.name)} release:** ${escapeMd(release.name || release.tag_name)}. Replace your Confluence jar before joining.`;
+  // a release without files is a server update: players keep the kit they have
+  const name = escapeMd(release.name || release.tag_name);
+  const header = (MENTION ? MENTION + ' ' : '') + ((release.assets || []).length
+    ? `📦 **New ${escapeMd(repo.name)} release:** ${name}. Replace your Confluence jar before joining.`
+    : `🛠️ **Server update:** ${name}. Nothing to download, just join.`);
   const message = await send({
     username: USERNAME,
     avatar_url: AVATAR_URL,
