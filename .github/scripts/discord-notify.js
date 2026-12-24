@@ -2,9 +2,9 @@
 // reads the event payload from GITHUB_EVENT_PATH. No dependencies: needs Node 18+ (fetch).
 //
 // Events:
-//   release (published)  one embed: the release name, its install notes, every asset as a download
-//                        link with its size, and the repo's "latest release" link. This is the one
-//                        players need: a new kit means a new jar to install. When the release notes
+//   release (published)  one embed: what is new (the summary's first line as the title, up to three of
+//                        its points) and one line on how to update. File names, sizes and checksums
+//                        stay in the release on GitHub. When the release notes
 //                        carry a "## Update summary" section and DISCORD_BOT_TOKEN is set, a thread
 //                        is opened on that announcement and the summary is posted in it, split into
 //                        Discord-sized messages (the change summary that used to be pasted by hand).
@@ -51,7 +51,7 @@ const COLORS = { added: 0x2ecc71, modified: 0xf1c40f, removed: 0xe74c3c, mixed: 
 const truncate = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 const escapeMd = (s) => s.replace(/([\\_*~`|[\]])/g, '\\$1');
 const encodePath = (p) => p.split('/').map(encodeURIComponent).join('/');
-const humanSize = (n) => (n >= 1 << 20 ? `${(n / (1 << 20)).toFixed(1)} MB` : n >= 1024 ? `${Math.round(n / 1024)} KB` : `${n} B`);
+const JOIN_PAGE = 'https://confluence.toolsbybibidi.com/join/';
 
 // ---- releases -------------------------------------------------------------------------------
 
@@ -64,44 +64,51 @@ function splitNotes(body) {
   return { install: text.slice(0, m.index).trim(), summary: text.slice(m.index + m[0].length).trim() };
 }
 
-function releaseEmbed(release, repo) {
-  const assets = release.assets || [];
-  const lines = assets.map((a) => `⬇️ [${escapeMd(a.name)}](${a.browser_download_url}) (${humanSize(a.size || 0)})`);
-  const { install, summary } = splitNotes(release.body);
-  const description = [
-    install ? truncate(install, 1500) : '',
-    '',
-    summary ? '_What changed: see the thread below._' : '',
-    `**Latest release:** <${repo.html_url}/releases/latest>`,
-  ].filter((l, i, arr) => l !== '' || (i > 0 && arr[i - 1] !== '')).join('\n').trim();
-  const fields = [];
-  if (lines.length) {
-    // Keep each field under Discord's limit; a kit has two or three assets, so one field.
-    let chunk = '';
-    for (const line of lines) {
-      if (chunk.length + line.length + 1 > MAX_FIELD) {
-        fields.push({ name: fields.length ? 'More downloads' : 'Downloads', value: chunk.trim() });
-        chunk = '';
-      }
-      chunk += line + '\n';
-    }
-    fields.push({ name: fields.length ? 'More downloads' : 'Downloads', value: chunk.trim() });
-  } else {
-    fields.push({ name: 'Downloads', value: '_None: keep the kit you have._' });
+// What the post says, from the summary: its first bold line is the title; the points are the first one of
+// each section (then the rest, in order), without the sections about the kit itself. A point is cut to its
+// first sentence.
+const HEADING = /^\*\*([^*]+)\*\*$/;
+const KIT_SECTION = /\bkit\b/i;
+function highlights(summary, max = 3) {
+  const lines = summary.split('\n').map((l) => l.trim()).filter(Boolean);
+  const title = lines.length && HEADING.test(lines[0]) ? HEADING.exec(lines.shift())[1].trim() : '';
+  const first = [];
+  const rest = [];
+  let skip = false;
+  let fresh = true;
+  for (const line of lines) {
+    const h = HEADING.exec(line);
+    if (h) { skip = KIT_SECTION.test(h[1]); fresh = true; continue; }
+    const m = /^[•*-]\s+(.+)$/.exec(line);
+    if (skip || !m) continue;
+    (fresh ? first : rest).push(firstSentence(m[1]));
+    fresh = false;
   }
-  const author = release.author || {};
+  const chosen = new Set([...first, ...rest].slice(0, max));
+  return { title, points: [...first, ...rest].filter((p) => chosen.has(p)) };
+}
+
+// "One thing. Another thing." -> "One thing."; a full stop inside a word, a link or a number does not end it.
+function firstSentence(text) {
+  const m = /^.*?[.!?](?:\*\*)?(?=\s+["'“(*]*[A-Z0-9])/.exec(text);
+  return truncate(m ? m[0] : text, 220);
+}
+
+const releaseTitle = (release) =>
+  highlights(splitNotes(release.body).summary).title || release.name || release.tag_name || 'New update';
+
+function releaseEmbed(release) {
+  const { summary } = splitNotes(release.body);
+  const { points } = highlights(summary);
+  const update = (release.assets || []).length
+    ? `**To update:** using Prism? Just launch the game. Installed by hand? [Get the new files](${JOIN_PAGE})`
+    : '**To update:** nothing to download, just join.';
+  const more = summary && BOT_TOKEN ? '_Everything that changed is in the thread._' : `[Everything that changed](${release.html_url})`;
   return {
-    title: truncate(release.name || release.tag_name || 'New release', 256),
+    title: truncate(releaseTitle(release), 256),
     url: release.html_url,
-    description: truncate(description, MAX_DESCRIPTION),
+    description: truncate([points.map((p) => `• ${p}`).join('\n'), `${update}\n${more}`].filter(Boolean).join('\n\n'), MAX_DESCRIPTION),
     color: release.prerelease ? COLORS.modified : COLORS.release,
-    fields,
-    author: {
-      name: truncate(author.login || 'unknown', 256),
-      url: author.login ? `https://github.com/${author.login}` : undefined,
-      icon_url: author.login ? `https://github.com/${author.login}.png` : undefined,
-    },
-    footer: { text: `${repo.name} • ${release.tag_name} • ${assets.length} file(s)` },
     timestamp: release.published_at || release.created_at,
   };
 }
@@ -260,7 +267,7 @@ async function postSummaryThread(message, release, summary) {
     console.log('No DISCORD_BOT_TOKEN: the update summary was not posted (it is in the release notes).');
     return;
   }
-  const name = truncate(`Update ${release.name || release.tag_name}`, 100);
+  const name = truncate(`What's new: ${releaseTitle(release)}`, 100);
   const thread = await bot(`/channels/${message.channel_id}/messages/${message.id}/threads`, {
     name,
     auto_archive_duration: 10080,
@@ -272,17 +279,12 @@ async function postSummaryThread(message, release, summary) {
   console.log(`Opened thread "${name}" and posted the summary in ${chunks.length} message(s).`);
 }
 
-async function postRelease(release, repo) {
-  // a release without files is a server update: players keep the kit they have
-  const name = escapeMd(release.name || release.tag_name);
-  const header = (MENTION ? MENTION + ' ' : '') + ((release.assets || []).length
-    ? `📦 **New ${escapeMd(repo.name)} release:** ${name}. Replace your Confluence jar before joining.`
-    : `🛠️ **Server update:** ${name}. Nothing to download, just join.`);
+async function postRelease(release) {
   const message = await send({
     username: USERNAME,
     avatar_url: AVATAR_URL,
-    content: header,
-    embeds: [releaseEmbed(release, repo)],
+    content: MENTION || undefined,
+    embeds: [releaseEmbed(release)],
     allowed_mentions: allowedMentions(),
   });
   console.log(`Posted release ${release.tag_name}.`);
@@ -358,9 +360,9 @@ async function main() {
       console.log(`Release ${event.action}; only published releases are posted.`);
       return;
     }
-    await postRelease(event.release, repo);
+    await postRelease(event.release);
   } else if (eventName === 'workflow_dispatch') {
-    await postRelease(await latestRelease(repo), repo);
+    await postRelease(await latestRelease(repo));
   } else if (eventName === 'push') {
     await postPush(event);
   } else {
