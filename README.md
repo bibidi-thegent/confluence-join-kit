@@ -193,6 +193,6 @@ End, Nether and Quarry Gates). Statues of each board's #1 ring the plaza. Floati
   internet is off. Anything else: try once more, then show us the grey line in the Discord. From Minecraft's own list of
   servers, check that you typed `confluence.toolsbybibidi.com` exactly, with no port (an old Tailscale entry no longer works:
   delete it).
-- **"You are not white-listed"**: Bibidi has not added your name yet.
+- **"You are not on the whitelist yet"**: your request is still waiting. The DM tells you when it's done.
 - **Wrong Minecraft version** in the launcher: the server is pinned to 26.2; the launcher's
   "latest release" is newer and will not connect. The Prism instance is already set to 26.2.
