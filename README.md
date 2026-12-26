@@ -3,7 +3,8 @@
 You need a paid Minecraft: Java Edition account, Prism Launcher (free), and a whitelist entry from Bibidi. Ten
 minutes the first time; after that the launcher keeps your mods up to date by itself.
 
-**Server address:** `confluence.toolsbybibidi.com` (type it as it is, with no port).
+**Server address:** `confluence.toolsbybibidi.com`, with no port. You only need it if you would rather join from Minecraft's
+own list of servers.
 
 **Played here before?** The server moved off Tailscale. Delete your old server entry (the one with a `100.` address)
 from the Multiplayer list and add `confluence.toolsbybibidi.com` instead. You no longer need Tailscale; you may
@@ -70,9 +71,8 @@ download the newest zip and replace the jars.
 
 ## 4. Join
 
-1. Start the game, Multiplayer, Add Server, address `confluence.toolsbybibidi.com` (no port), Join.
-   The list may say **Can't connect to server** in red, even while we are open. Never mind it: pick Confluence and
-   press **Join Server**.
+1. Start the game and press **Enter Confluence** on the title screen. The line on the button says whether the server is
+   open. There is no address to type. (The video still adds it by hand; the button does that for you now.)
 2. You should land in the hub with the Confluence HUD: your health bar over the hotbar and, on your
    first join, a welcome page. If the server says your mod or its data does not match, restart the
    Prism instance (it updates itself), or get the latest kit.
@@ -93,6 +93,7 @@ download the newest zip and replace the jars.
 | M | Map (party members are marked; a skull marks where your last survival death dropped your bag; right-click it to remove it, which asks first, or to set a waypoint on its spot). Right-click a spot to set a waypoint there (the server asks for its name); right-click its pennant (or its name) to guide to it, rename it, share it with your party or remove it. The guided one, else your death skull, gets an arrow with its distance right of the hotbar and a column of light at the spot |
 | I | Inventory: the Packs and Gear buttons on its top edge (Gear opens the Gear tab), the Sort button under it (click sorts the bag, never the hotbar; right-click changes the mode: Category, Block type, A-Z). A chest, barrel, shulker box or pack window has Sort too (it sorts that container) and **Deposit** beside it: every bag stack whose item is already in the chest goes into it (never hotbar slot 1, your armour or the off-hand). A pack's window has the **Overflow** button, the hopper at the right end of the row under the pack's cells: switched on, what you pick up with a full bag flows into that pack. On a chest, barrel, shulker box or pack window the **mouse wheel** over a stack moves one item at a time: wheel up into the container, wheel down into your bag (hover your own stack and wheel down to pull a matching one out; never hotbar slot 1; a bundle keeps its wheel) |
 | V | Town edit mode (mayors only) |
+| H | Your mounts. Tap it to call your favourite and again to get off, hold it to see them all |
 | L | The quest log: the story, your contracts, the way to the next step, and switches for the quest list, the minimap and the target frame |
 | (unbound) | Toggle meter: the damage meter shows by itself in a party during a Breach or Manor run; bind a key in Options > Controls to show it solo or hide it |
 
@@ -188,9 +189,10 @@ End, Nether and Quarry Gates). Statues of each board's #1 ring the plaza. Floati
 - **"Data mismatch" or vanilla hotbar after joining**: your Confluence jar is older or newer
   than the server's. Close the game and start the Prism instance again so it updates; with the manual kit, replace
   the jar with the one from the latest kit and restart the game.
-- **Cannot connect / timed out after pressing Join Server**: check https://confluence.toolsbybibidi.com/ to see
-  whether the server is up, and that you typed `confluence.toolsbybibidi.com` exactly, with no port (an old Tailscale
-  entry no longer works: delete it); then ask in the Discord.
+- **You do not get in**: the game says why. "Closed for a moment" means that we are back soon, "Not reachable" that your
+  internet is off. Anything else: try once more, then show us the grey line in the Discord. From Minecraft's own list of
+  servers, check that you typed `confluence.toolsbybibidi.com` exactly, with no port (an old Tailscale entry no longer works:
+  delete it).
 - **"You are not white-listed"**: Bibidi has not added your name yet.
 - **Wrong Minecraft version** in the launcher: the server is pinned to 26.2; the launcher's
   "latest release" is newer and will not connect. The Prism instance is already set to 26.2.
