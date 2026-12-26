@@ -72,7 +72,7 @@ download the newest zip and replace the jars.
 ## 4. Join
 
 1. Start the game and press **Enter Confluence** on the title screen. The line on the button says whether the server is
-   open. There is no address to type. (The video still adds it by hand; the button does that for you now.)
+   open. There is no address to type.
 2. You should land in the hub with the Confluence HUD: your health bar over the hotbar and, on your
    first join, a welcome page. If the server says your mod or its data does not match, restart the
    Prism instance (it updates itself), or get the latest kit.
