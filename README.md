@@ -71,6 +71,8 @@ download the newest zip and replace the jars.
 ## 4. Join
 
 1. Start the game, Multiplayer, Add Server, address `confluence.toolsbybibidi.com` (no port), Join.
+   The list may say **Can't connect to server** in red, even while we are open. Never mind it: pick Confluence and
+   press **Join Server**.
 2. You should land in the hub with the Confluence HUD: your health bar over the hotbar and, on your
    first join, a welcome page. If the server says your mod or its data does not match, restart the
    Prism instance (it updates itself), or get the latest kit.
@@ -186,9 +188,9 @@ End, Nether and Quarry Gates). Statues of each board's #1 ring the plaza. Floati
 - **"Data mismatch" or vanilla hotbar after joining**: your Confluence jar is older or newer
   than the server's. Close the game and start the Prism instance again so it updates; with the manual kit, replace
   the jar with the one from the latest kit and restart the game.
-- **Cannot connect / timed out**: check https://confluence.toolsbybibidi.com/ to see whether the server is up, and
-  that you typed `confluence.toolsbybibidi.com` exactly, with no port (an old Tailscale entry no longer works:
-  delete it); then ask in the Discord.
+- **Cannot connect / timed out after pressing Join Server**: check https://confluence.toolsbybibidi.com/ to see
+  whether the server is up, and that you typed `confluence.toolsbybibidi.com` exactly, with no port (an old Tailscale
+  entry no longer works: delete it); then ask in the Discord.
 - **"You are not white-listed"**: Bibidi has not added your name yet.
 - **Wrong Minecraft version** in the launcher: the server is pinned to 26.2; the launcher's
   "latest release" is newer and will not connect. The Prism instance is already set to 26.2.
